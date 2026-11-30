@@ -959,6 +959,16 @@ body:has(#works-list-panel[open]){overflow:hidden}
 #mag-sheet-1 .pinned-gallery > [data-magazine="m535c97031825"]{grid-column:1}
 #mag-sheet-1 .pinned-gallery > [data-magazine="m3898d79a42c7"]{grid-column:-2 / -1}
 .article-role{display:table;margin:0 0 4px;padding:1px 6px;border:1px solid var(--line);border-radius:4px;color:var(--accent);font-size:clamp(.68rem,2.8vw,.9rem);font-weight:800;line-height:1.35}
+.article-role{white-space:nowrap}
+#grid .judge-article-group{gap:3px;padding:clamp(3px,.7vw,9px);align-content:start}
+#grid .judge-group-head{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px}
+#grid .judge-group-head .article-role{margin:0}
+#grid .paired-article{min-width:0;padding:4px 0;border-top:1px solid var(--line)}
+#grid .paired-article .work-link{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:4px;align-items:center}
+#grid .paired-article .body{padding:0}
+#grid .paired-article h3{margin:0;font-size:clamp(11px,1.25vw,17px);line-height:1.24;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#grid .paired-article .actions{margin-top:3px;padding-inline:0;padding-bottom:0}
+@media(max-width:500px){#grid.list .paired-article .work-link{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="guide-panels.css?v=4">
 <link rel="stylesheet" href="judge-memo.css?v=3">
@@ -1036,7 +1046,7 @@ body:has(#works-list-panel[open]){overflow:hidden}
 <dialog class="art-zoom" id="art-zoom" aria-labelledby="art-title"><header><h2 id="art-title"></h2><form method="dialog"><button autofocus type="submit">閉じる ×</button></form></header><div class="art-stage"><img alt=""></div></dialog>
 </main><footer class="wrap"><p><span class="keep-term">「見たよ」</span>・<span class="keep-term">お気に入り</span>・<span class="keep-term">審査候補</span>・<span class="keep-term">審査メモ</span>は、<span class="keep-term">このブラウザ</span>に保存する<span class="keep-term">自分用の記録</span>です。</p></footer>
 <script id="exhibit-data" type="application/json">
-{"preview":true,"guideUrl":"","works":[],"samples":[{"id":"n62c7502a07fa","title":"キング・オブ・コミュ障2026  12月1日エントリー開始！","author":"こあく まこ","url":"https://note.com/koakumako/n/n62c7502a07fa","cover":"https://assets.st-note.com/production/uploads/images/334526159/rectangle_large_type_2_d42f802ec9d7c0b1b630931a804a21eb.png"},{"id":"nb48b00304fc1","role":"審査員","title":"【コミュ障×発達障害】人間関係に苦しんだ私が「キング・オブ・コミュ障2026」の審査員になりました","author":"Liliscend","url":"https://note.com/second__career/n/nb48b00304fc1","cover":"https://assets.st-note.com/production/uploads/images/335987999/rectangle_large_type_2_ebd0d26370b4678420483883258b1912.png"}]}
+{"preview":true,"guideUrl":"","works":[],"samples":[{"id":"n62c7502a07fa","title":"キング・オブ・コミュ障2026  12月1日エントリー開始！","author":"こあく まこ","url":"https://note.com/koakumako/n/n62c7502a07fa","cover":"https://assets.st-note.com/production/uploads/images/334526159/rectangle_large_type_2_d42f802ec9d7c0b1b630931a804a21eb.png"},{"id":"nb48b00304fc1","role":"審査員","title":"【コミュ障×発達障害】人間関係に苦しんだ私が「キング・オブ・コミュ障2026」の審査員になりました","author":"Liliscend","url":"https://note.com/second__career/n/nb48b00304fc1","cover":"https://assets.st-note.com/production/uploads/images/335987999/rectangle_large_type_2_ebd0d26370b4678420483883258b1912.png"},{"id":"n33d97f4b1b04","group":"michibaran","role":"審査員","author":"みちばらん","title":"【文字なし】イラストだけのお知らせ","url":"https://note.com/wnotebook/n/n33d97f4b1b04","cover":"https://assets.st-note.com/production/uploads/images/341081217/rectangle_large_type_2_29a16fd8d2c0bb133756c10b006c8f7a.png"},{"id":"n2f71632d7474","group":"michibaran","role":"審査員","author":"みちばらん","title":"コミュ障エピソード大募集♡得意なジャンルで参加ＯＫ。文章／イラスト／漫画／動画 他","url":"https://note.com/wnotebook2/n/n2f71632d7474","cover":"https://assets.st-note.com/production/uploads/images/339223934/rectangle_large_type_2_63c10265755e8c6eccd6f4b3cb0d706f.png"}]}
 </script>
 <script src="dialog-navigation.js"></script>
 <script src="judge-memo.js?v=3"></script>
@@ -1062,17 +1072,23 @@ function draw(restore){const keys=norm(field.value).trim().split(/\s+/).filter(B
 const k=id(w);
 return (filter==='all'||(filter==='read'&&seen.has(k))||(filter==='unread'&&!seen.has(k))||(filter==='favorites'&&favorites.has(k))||(filter==='candidates'&&window.kocJudgeMemo?.isCandidate(w)))&&keys.every(key=>norm(w.title+' '+w.author).includes(key));
 });
-currentPool=pool;
-index = pool.length > carouselCapacity ? ((index % pool.length) + pool.length) % pool.length : 0;
+const grouped=new Map();for(const w of pool){const key=config.preview&&w.group?'group:'+w.group:id(w);if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(w);}
+const slots=[...grouped.values()];
+currentPool=slots;
+index = slots.length > carouselCapacity ? ((index % slots.length) + slots.length) % slots.length : 0;
 grid.className='grid '+view;grid.replaceChildren();
 $('#status').textContent=pool.length+'件'+(config.preview?'の企画・審査員記事':'の作品');
-$('#stepper').hidden = view !== 'carousel' || pool.length <= carouselCapacity;
-$('#position').textContent=(index+1)+' / '+pool.length;
+$('#stepper').hidden = view !== 'carousel' || slots.length <= carouselCapacity;
+$('#position').textContent=(index+1)+' / '+slots.length;
 $('#empty').hidden=pool.length>0;$('#empty').textContent=works.length?'条件に合う作品がありません。':'公開を確認した応募作品から、順次ここに並びます。';
-const visible=view==='carousel'?Array.from({length:Math.min(carouselCapacity,pool.length)},(_,i)=>pool[(index+i)%pool.length]):pool;
+const visible=view==='carousel'?Array.from({length:Math.min(carouselCapacity,slots.length)},(_,i)=>slots[(index+i)%slots.length]):slots;
 let focus=null;
-for(const [i,w] of visible.entries()){
-const k=id(w),card=el('article',view==='list'?'entry-row':'card'),url=safeNote(w.url);
+for(const [i,articles] of visible.entries()){
+const grouped=Boolean(config.preview&&articles[0].group), frameClass=view==='list'?'entry-row':'card';
+const group=grouped?el('section',frameClass+' judge-article-group'):null;
+if(group){const head=el('header','judge-group-head');head.append(el('span','article-role',articles[0].role),el('strong','by',articles[0].author));group.setAttribute('aria-label',articles[0].role+'：'+articles[0].author);group.append(head);grid.append(group);}
+for(const w of articles){
+const k=id(w),card=el('article',group?'paired-article':frameClass),url=safeNote(w.url);
 const link=el(url?'a':'div','work-link');if(url){link.href=url;link.setAttribute('aria-label',w.author+'：'+w.title+'（noteで読む）')}
 {
   const compact = view === 'list';
@@ -1108,14 +1124,15 @@ const link=el(url?'a':'div','work-link');if(url){link.href=url;link.setAttribute
   image.src = sample || (cover ? cover + '?fit=bounds&format=webp&quality=80&width=' + widths[widths.length-1] : fallback);
   link.append(picture);
 }
-const body=el('div','body');if(config.preview)body.append(el('p','article-role',w.role||'企画記事'));body.append(el('p','by',w.author),el('h3',null,w.title));link.append(body);card.append(link);
+const body=el('div','body');if(!group){if(config.preview)body.append(el('p','article-role',w.role||'企画記事'));body.append(el('p','by',w.author));}body.append(el('h3',null,w.title));link.append(body);card.append(link);
 const row=el('div','actions'),read=el('button','read-mark',seen.has(k)?(view==='list'?'✓ 済':'見たよ ✓'):'見たよ'),fav=el('button','star',favorites.has(k)?'★':'☆');
 for(const [b,type,set,key,label] of [[read,'read',seen,store,'見たよ'],[fav,'favorite',favorites,favoriteStore,'お気に入り切替']]){
 b.type='button';b.setAttribute('aria-pressed',String(set.has(k)));b.setAttribute('aria-label',label+'：'+w.title);
 b.onclick=()=>{toggle(set,k,key);draw([k,type]);};if(restore?.[0]===k&&restore[1]===type)focus=b;row.append(b);
 }
 if (window.kocJudgeMemo?.enabled) row.append(window.kocJudgeMemo.createButton(w));
-card.append(row);grid.append(card);
+card.append(row);(group||grid).append(card);
+}
 }
 if (view === 'carousel' && visible.length && filter === 'all' && keys.length === 0) {
   for (let slot = visible.length; slot < carouselCapacity; slot++) {
