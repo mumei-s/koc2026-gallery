@@ -608,12 +608,12 @@ body:has(#works-list-panel[open]){overflow:hidden}
   overflow-wrap: anywhere;
   line-height: 1.25;
 }
-#grid.list .by { color:#e8c4ed; font:700 .78rem/1.24 system-ui,sans-serif; }
-#grid.list .body h3 { font:700 .88rem/1.25 var(--mako-heading); }
+#grid.list .by { color:#e8c4ed; font:700 clamp(12px,2.75vw,14px)/1.23 system-ui,sans-serif; }
+#grid.list .body h3 { font:700 clamp(13px,3.15vw,15px)/1.24 var(--mako-heading); }
 #grid.list .work-link[href] h3 { text-decoration:underline; text-decoration-color:#a778b4; text-underline-offset:.16em; }
 #grid.list .work-link:is(:hover,:focus-visible) h3 { color:#ffe1fa; text-decoration-color:currentColor; }
 #grid.list .actions { grid-area:auto; justify-content:flex-end; padding:0; gap:2px; }
-#grid.list .actions button { min-height:38px; padding:2px 5px; font-size:.73rem; white-space:nowrap; }
+#grid.list .actions button { min-height:34px; padding:2px 4px; font-size:11px; line-height:1.2; white-space:nowrap; }
 #grid.list .actions .star { min-width:35px; }
 #grid.list .entry-row:has(.judge-memo-trigger) .actions { flex-wrap:wrap; max-width:105px; }
 @media(min-width:860px){ #works-list-panel #grid.list{grid-template-columns:repeat(2,minmax(0,1fr))} }
