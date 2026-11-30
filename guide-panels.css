@@ -148,3 +148,13 @@ section.community-links { position: relative; margin-top: 8px; padding-top: 10px
   text-decoration: none;
 }
 .pinned-gallery .pin-name:is(:hover, :focus-visible) { text-decoration: underline; }
+#mag-sheet-1 .sheet-top h2 {
+  min-width: 0;
+  font: 700 clamp(17px, 4.5vw, 26px)/1.2 var(--mako-heading);
+  text-wrap: pretty;
+}
+#mag-sheet-1 .sheet-top button {
+  min-height: 38px;
+  padding: 3px 9px;
+  font-size: clamp(14px, 3.4vw, 18px);
+}
