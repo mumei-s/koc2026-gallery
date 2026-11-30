@@ -5,6 +5,14 @@
   color: #ffdfaa;
 }
 
+@media (max-width: 700px) {
+  #grid.carousel .actions .judge-memo-trigger {
+    font-size: clamp(14px, 3.7vw, 1rem);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 #judge-memo-dialog {
   box-sizing: border-box;
   width: min(30rem, calc(100% - 1rem));
