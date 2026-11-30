@@ -247,46 +247,6 @@ section[aria-labelledby="works"] .status{margin:3px 0}
 @media(max-width:350px){.guide-label strong{font-size:1rem}.guide-judges .judge-date{font-size:.68rem}}
 
 
-/* Original key art on the left, two black reading blocks on the right. */
-:is(#info-about,#info-entry){width:min(calc(100% - 8px),1220px)}
-:is(#info-about,#info-entry) .about-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:stretch;gap:2px;background:#161020}
-:is(#info-about,#info-entry) .about-visual{margin:0;min-width:0;display:grid;align-items:center;background:#110d17}
-:is(#info-about,#info-entry) .article-illustration{display:block;width:100%;height:auto}
-:is(#info-about,#info-entry) .about-copy{min-width:0;display:grid;grid-template-rows:1fr 1fr;gap:2px;font-size:clamp(1rem,2.05vw,1.55rem);line-height:1.32}
-:is(#info-about,#info-entry) .about-copy section{background:#08070b;padding:clamp(5px,1.2vw,15px);border-left:2px solid #9c71b9;display:grid;align-content:center;gap:3px;min-width:0}
-:is(#info-about,#info-entry) .about-copy h3,:is(#info-about,#info-entry) .about-copy p{margin:0}
-:is(#info-about,#info-entry) .about-copy h3{color:#f6d8ff;font-size:1.17em;line-height:1.16;overflow-wrap:anywhere}
-:is(#info-about,#info-entry) .sheet-top h2{text-wrap:pretty}
-@media(max-width:620px){
- :is(#info-about,#info-entry) .about-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- :is(#info-about,#info-entry) .about-copy{font-size:1rem;grid-template-rows:auto auto}
- :is(#info-about,#info-entry) .sheet-top h2{font-size:clamp(1.16rem,5vw,1.45rem)}
-}
-
-#info-entry .about-copy{grid-template-rows:auto auto;font-size:clamp(1rem,1.6vw,1.25rem)}
-#info-entry .about-copy :is(ol,ul){margin:0;padding-inline-start:1.22em}
-#info-entry .about-copy li+li{margin-top:2px}
-#entry-tag{overflow-wrap:anywhere}
-@media(max-width:620px){#info-entry .about-layout{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
-#info-schedule .schedule-card{margin:0;gap:0;background:#100e15;border-left:4px solid #b685d0}
-#info-schedule .schedule-card li{display:grid;grid-template-columns:1.3em minmax(0,1fr);gap:5px;padding:5px 7px;background:transparent;border:0}
-#info-schedule .schedule-card li+li{border-top:1px solid #4a3754}
-#info-schedule .schedule-card strong{color:#fff5ff}
-#info-schedule .schedule-card small{display:block;font-size:.7em;color:#eadbf0;font-weight:600;line-height:1.35}
-
-#info-about .about-visual{align-content:center;gap:0}
-#info-about .about-visual figcaption{padding:5px 8px;font-size:clamp(1rem,2.1vw,1.45rem);line-height:1.28;color:#fcf2ff;font-weight:750}
-#info-about .about-copy{grid-template-rows:auto auto}
-#info-about .source-emphasis ul{margin:0;padding-inline-start:1.16em}
-#info-about .source-emphasis p+p{margin-top:.22em}
-#info-entry .about-copy p strong{color:#f2d5ff}
-
-#info-about .source-emphasis .source-list{padding:0;list-style:none}
-#info-schedule .schedule-card li{grid-template-columns:minmax(0,1fr)}
-#info-schedule .schedule-card time{white-space:normal}
-@media(max-width:620px){:is(#info-about,#info-entry) .about-layout{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
-
-
 /* Responsive layout is intrinsic: no saved device override. */
 .hero .hero-layout{grid-template-columns:minmax(0,.56fr) minmax(0,1fr);grid-template-rows:auto;gap:5px}
 .hero .campaign-credits{grid-area:1/1;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(min-content,1.5fr) minmax(min-content,1fr);align-content:stretch}
@@ -304,16 +264,6 @@ section[aria-labelledby="works"] .status{margin:3px 0}
 .award-pair .guide-label strong{font-size:clamp(.95rem,2.3vw,1.85rem)}
 .award-pair .guide-label small{font-size:clamp(.8rem,1.5vw,1.08rem)}
 :is(#info-prizes,#info-winner){width:min(calc(100% - 8px),1120px)}
-.award-body{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
-.award-body .article-illustration{width:100%;height:auto;max-height:none;object-fit:contain}
-.award-body .source-emphasis{margin:0;padding:8px 10px;background:#100d15;border-top:2px solid #c499dc}
-:is(#info-about,#info-entry) .about-copy section{border:2px solid #cea2e2;align-content:start;gap:0}
-.about-copy .source-emphasis>:not([hidden])+ :not([hidden]){border-top:1px solid #ab80c2;padding-top:.3em;margin-top:.3em}
-.about-copy .source-emphasis :is(ul,ol)>li+li{border-top:1px solid #8e6ca0;padding-top:.2em;margin-top:.17em}
-#info-schedule .schedule-card{border:2px solid #d3a6e8;border-left-width:4px}
-#info-schedule .schedule-card li{padding:6px 9px}
-#info-schedule .schedule-card li+li{border-top:2px solid #c395d9}
-#info-schedule .schedule-card li:nth-child(even){background:#21172c}
 #magazines{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.08fr);gap:4px;align-items:stretch}
 #magazines .sheet-trigger,#magazines .membership-link{min-height:clamp(75px,9vw,120px);font-size:clamp(.95rem,2.6vw,1.82rem);line-height:1.22}
 #magazines .sheet-trigger{overflow-wrap:anywhere}
@@ -458,17 +408,7 @@ section[aria-labelledby="works"] .status{margin:3px 0}
 .guide-layout .guide-judges .judge-card{align-items:stretch;overflow:hidden}
 .guide-layout .guide-judges .judge-art{position:relative;min-height:clamp(38px,6.3vw,104px)}
 .guide-layout .guide-judges .judge-art img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;background:#100b15}
-:is(#info-awards,#info-invite){width:min(1260px,calc(100% - 4px));max-height:calc(100dvh - 6px)}
-:is(#info-awards,#info-invite) .award-body{display:block;padding:0}
-.award-body>a,.award-body .article-illustration{display:block;width:100%;height:auto;max-height:none}
-.award-body .source-emphasis{margin:0;padding:6px 8px;font-size:clamp(18px,3.9vw,28px);line-height:1.42;border-top:0}
-#info-judging{width:min(960px,calc(100% - 4px))}
-#info-judging .judging-copy{padding:0;font-size:clamp(19px,4.8vw,32px);line-height:1.4}
-#info-judging .judging-copy p{margin:0;padding:6px 8px;background:#100d15}
-#info-judging .judging-copy p+p{border-top:2px solid #bf92d4}
-
 /* Original guide scale, one award panel, compact gallery controls. */
-#info-awards .award-body>section+section{margin-top:8px}
 .star{font-size:1.35rem;min-width:34px;min-height:34px;line-height:1;color:#ffe7a2;padding:1px 5px}
 .star[aria-pressed=true]{color:#ffdc6d;border-color:#e5ae65;background:#503528}
 section[aria-labelledby="works"]{overflow:hidden;margin-bottom:6px}
@@ -800,7 +740,121 @@ body:has(#works-list-panel[open]){overflow:hidden}
   }
   .credit-links .credit-character { height: clamp(66px, 18vw, 101px); align-self: end; }
 }
+
+.guide-layout .guide-row:last-child .guide-label strong span {
+  display: inline-block;
+  color: inherit;
+}
+
+@media (max-width: 700px) {
+  .hero .hero-layout,
+  .guide-layout {
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  }
+
+  .guide-layout .guide-stack {
+    grid-template-rows: repeat(6, minmax(44px, auto));
+    gap: 2px;
+  }
+
+  .guide-layout .guide-row .info-trigger {
+    position: relative;
+    padding: 3px 5px;
+    gap: 0;
+  }
+
+  .guide-layout .guide-row .info-trigger::after {
+    content: none;
+  }
+
+  .guide-layout .guide-row .info-trigger > span[aria-hidden] {
+    display: block;
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+    font: 600 12px/1 sans-serif;
+    color: #efc9fc;
+  }
+
+  .guide-layout .guide-label {
+    padding-inline-end: 12px;
+    gap: 1px;
+  }
+
+  .guide-layout .guide-label strong {
+    font-size: clamp(15px, 4vw, 27px);
+    line-height: 1.14;
+  }
+
+  .guide-layout .guide-row:is(:first-child, :last-child) .guide-label strong {
+    font-size: clamp(14px, 3.52vw, 25px);
+    letter-spacing: -.025em;
+  }
+
+  .guide-layout .guide-label small {
+    font-size: clamp(11px, 2.95vw, 16px);
+    line-height: 1.16;
+    text-wrap: pretty;
+  }
+
+  .guide-layout .guide-judges {
+    gap: 2px;
+  }
+
+  .guide-layout .guide-judges h2 {
+    padding-block: 1px;
+  }
+
+  .guide-layout .guide-judges .judge-grid {
+    grid-template-rows: repeat(5, minmax(min-content, 1fr));
+    gap: 2px;
+    align-content: stretch;
+  }
+
+  .guide-layout .guide-judges .judge-card {
+    display: grid;
+    align-content: center;
+    background: #100b15;
+  }
+
+  .guide-layout .guide-judges .judge-date {
+    position: absolute;
+    inset: auto auto 0 0;
+    padding: 1px 3px;
+    line-height: 1;
+    font-size: clamp(11px, 2.9vw, 16px);
+    background: #150b21e8;
+    text-align: left;
+  }
+}
+
+
+@media (min-width: 390px) and (max-width: 700px) {
+  .guide-layout .guide-stack {
+    grid-template-rows: repeat(6, minmax(min-content, 1fr));
+  }
+}
+
+@media (max-width: 340px) {
+  .guide-layout .guide-judges .judge-card {
+    align-content: start;
+  }
+}
+
+
+#grid.carousel:has(.empty-slot) { grid-auto-rows: 1fr; }
+#grid.carousel .empty-slot {
+  min-width: 0;
+  min-height: 0;
+  align-self: stretch;
+  border: 1px solid #72558845;
+  border-radius: 8px;
+  background: #21152e55;
+  pointer-events: none;
+}
 </style>
+<link rel="stylesheet" href="guide-panels.css">
 </head><body>
 <main>
 <div class="hero"><div class="wrap hero-layout">
@@ -819,14 +873,14 @@ body:has(#works-list-panel[open]){overflow:hidden}
 
 
 
-<div class="wrap guide-layout"><div class="guide-stack"><section class="guide-row"><button type="button" class="sheet-trigger info-trigger" data-mag-open="info-about" aria-haspopup="dialog" aria-controls="info-about"><span class="guide-label"><strong>キング・オブ・コミュ障とは？</strong><small>うまく話せなかったあの日を、作品に。</small></span><span aria-hidden="true">＋</span></button><dialog class="mag-sheet info-sheet has-article-art" id="info-about" aria-labelledby="info-title-about"><div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div><h2 id="info-title-about">キング・オブ・コミュ障とは？</h2><form method="dialog"><button type="submit" autofocus>閉じる</button></form></div><div class="sheet-content info-body about-layout"><figure class="about-visual"><img class="article-illustration" src="https://assets.st-note.com/img/1794295962-5IvLNM0W2ByKTQ7eFEGrcoRh.png?width=1200" alt="こあく まこの告知イラスト：大会紹介" fetchpriority="low" decoding="async"><figcaption>あなたの「コミュ障エピソード」を作品にして応募する、年末のゆる〜い大会です！</figcaption></figure><div class="about-copy"><section class="source-emphasis"><p>例えば……</p><ul class="source-list"><li>・話しかけるタイミングがわからなかった話</li><li>・勇気を出したのに空回りした話</li><li>・人見知りすぎて起きた珍事件</li><li>・コメントを書こうとして何度も消した話</li><li>・今だから笑えるコミュ障エピソード</li></ul><p>笑える話でも、ちょっと切ない話でもOK！</p></section><section class="source-emphasis"><p>極論、コミュ障じゃなくてもOK！<br>作り話OK!<br>人とのコミュニケーションが<br>うまくいかなかった<br>エピソードを募集しています。</p><p>文章・イラスト・漫画・動画など、表現方法は何でもOK！<br>文章のうまさや技術を競う大会ではありません。<br>あなたにしか表現できないエピソードを聞かせてください！</p></section></div></div></dialog></section><section class="guide-row"><button type="button" class="sheet-trigger info-trigger" data-mag-open="info-schedule" aria-haspopup="dialog" aria-controls="info-schedule"><span class="guide-label"><strong>大会スケジュール</strong><small>12/1〜29｜受付・選考・発表</small></span><span aria-hidden="true">＋</span></button><dialog class="mag-sheet info-sheet" id="info-schedule" aria-labelledby="info-title-schedule"><div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div><h2 id="info-title-schedule">大会スケジュール</h2><form method="dialog"><button type="submit" autofocus>閉じる</button></form></div><div class="sheet-content info-body"><ul class="dates schedule-card">
+<div class="wrap guide-layout"><div class="guide-stack" id="guide-panels"><section class="guide-row"><button type="button" class="sheet-trigger info-trigger" data-mag-open="info-about" aria-haspopup="dialog" aria-controls="info-about"><span class="guide-label"><strong>キング・オブ・コミュ障とは？</strong><small>うまく話せなかったあの日を、作品に。</small></span><span aria-hidden="true">＋</span></button><dialog class="mag-sheet info-sheet" id="info-about" aria-labelledby="info-title-about"><div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div><h2 id="info-title-about">キング・オブ・コミュ障とは？</h2><form method="dialog"><button type="submit" autofocus>閉じる</button></form></div><div class="sheet-content panel-story"><figure class="panel-art"><img class="article-illustration" src="panels/about.webp" width="1086" height="1448" alt="こあく まこの告知イラスト：大会紹介" loading="lazy" decoding="async"></figure><div class="panel-copy"><p class="panel-lead">あなたの「コミュ障エピソード」を作品にして応募する、年末のゆる〜い大会です！</p><section><p>例えば……</p><ul class="source-list"><li>・話しかけるタイミングがわからなかった話</li><li>・勇気を出したのに空回りした話</li><li>・人見知りすぎて起きた珍事件</li><li>・コメントを書こうとして何度も消した話</li><li>・今だから笑えるコミュ障エピソード</li></ul><p>笑える話でも、ちょっと切ない話でもOK！</p></section><section><p>極論、コミュ障じゃなくてもOK！<br>作り話OK!<br>人とのコミュニケーションがうまくいかなかったエピソードを募集しています。</p><p>文章・イラスト・漫画・動画など、表現方法は何でもOK！<br>文章のうまさや技術を競う大会ではありません。<br>あなたにしか表現できないエピソードを聞かせてください！</p></section></div></div></dialog></section><section class="guide-row"><button type="button" class="sheet-trigger info-trigger" data-mag-open="info-schedule" aria-haspopup="dialog" aria-controls="info-schedule"><span class="guide-label"><strong>大会スケジュール</strong><small>12/1〜29｜受付・選考・発表</small></span><span aria-hidden="true">＋</span></button><dialog class="mag-sheet info-sheet" id="info-schedule" aria-labelledby="info-title-schedule"><div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div><h2 id="info-title-schedule">大会スケジュール</h2><form method="dialog"><button type="submit" autofocus>閉じる</button></form></div><div class="sheet-content panel-story"><img class="article-illustration" src="mako-announcement.webp" width="1240" height="649" alt="キング・オブ・コミュ障2026の大会告知" loading="lazy" decoding="async"><div class="panel-copy"><ul class="panel-dates">
 <li><div><span>🎉</span> <time datetime="2026-12-01">12月1日（火）</time>｜大会スタート！<small>大会案内・審査員紹介・エントリー受付開始！<br>応募作品は投稿され次第、随時審査します。</small></div></li>
 <li><div><span>📝</span> <time datetime="2026-12-20T23:59:00+09:00">12月20日（日）23:59</time>｜応募締切<small>エントリー受付終了！</small></div></li>
 <li><div><span>🔍</span> <time datetime="2026-12-21">12月21日（月）〜23日（水）</time>｜最終選考<small>審査員の皆さんが個人賞を決定します。</small></div></li>
 <li><div><span>🎖️</span> <time datetime="2026-12-24">12月24日（木）〜28日（月）</time>｜個人賞発表<small>審査員の皆さんが、それぞれのnoteで個人賞を発表！<br>24日:雪綴 ゆき賞<br>25日:あらや農園賞<br>26日:みちばらん賞<br>27日:Liliscend賞<br>28日:無名S note賞</small></div></li>
 <li><div><span>👑</span> <time datetime="2026-12-29">12月29日（火）</time>｜優勝者発表！<small>こあく まこが「キング・オブ・コミュ障2026」を発表します！</small></div></li>
-</ul></div></dialog></section><section class="guide-row"><button type="button" class="sheet-trigger info-trigger" data-mag-open="info-entry" aria-haspopup="dialog" aria-controls="info-entry"><span class="guide-label"><strong>応募方法・注意事項</strong><small>12/1〜12/20 23:59｜1人1作品</small></span><span aria-hidden="true">＋</span></button><dialog class="mag-sheet info-sheet has-article-art" id="info-entry" aria-labelledby="info-title-entry"><div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div><h2 id="info-title-entry">応募方法・注意事項</h2><form method="dialog"><button type="submit" autofocus>閉じる</button></form></div><div class="sheet-content info-body about-layout"><figure class="about-visual"><img class="article-illustration" src="https://assets.st-note.com/img/1794296236-DE2l70yNoLn5wUIYVsXJMQ19.png?width=1200" alt="こあく まこの告知イラスト：応募方法" fetchpriority="low" decoding="async"></figure><div class="about-copy"><section class="source-emphasis"><h3>😈 応募方法</h3><p>募集期間：12月1日（火）〜12月20日（日）23:59</p><p>参加方法はとっても簡単！</p><p>① コミュ障エピソードを作品にする<br>文章でも、イラストでも、漫画でも、動画でも！<br>表現方法は自由です。<br>② noteに新しい記事として投稿する<br>募集期間中に、新規記事として公開してください。<br>③ 指定ハッシュタグをつける<br><a href="https://note.com/hashtag/%E3%82%AD%E3%83%B3%E3%82%B0%E3%82%AA%E3%83%96%E3%82%B3%E3%83%9F%E3%83%A5%E9%9A%9C2026" id="entry-tag">#キングオブコミュ障2026</a></p><p>これでエントリー完了！🎉</p><p>共同マガジン「コミュ障パラドックス」に参加していなくても大丈夫！<br>初めましての方も、誰でも参加できます。</p></section><section class="source-emphasis"><h3>⚠️ 応募時の注意事項</h3><ul><li>応募は1人1作品までです。</li><li>12月1日〜20日に新規投稿された記事のみ対象です。</li><li>過去記事へのハッシュタグ追加は対象外です。</li><li>作品は無料で閲覧できる状態にしてください。</li></ul><a class="link" id="guide" hidden>主催の大会案内を読む</a></section></div></div></dialog></section><section class="guide-row"><button type="button" class="sheet-trigger info-trigger" data-mag-open="info-judging" aria-haspopup="dialog" aria-controls="info-judging"><span class="guide-label"><strong>審査について</strong><small>「スキ」は作品を確認した印。</small></span><span aria-hidden="true">＋</span></button><dialog class="mag-sheet info-sheet" id="info-judging" aria-labelledby="info-title-judging"><div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div><h2 id="info-title-judging">審査について</h2><form method="dialog"><button type="submit" autofocus>閉じる</button></form></div><div class="sheet-content info-body judging-copy"><p>投稿された作品から順次審査。審査員の「スキ」は確認の印で、受賞や高評価の意味ではありません。審査員はコメントを残しません。</p><p>文章・イラストなど形式による優劣はなく、各審査員の感性で選びます。</p></div></dialog></section><section class="guide-row"><button type="button" class="sheet-trigger info-trigger" data-mag-open="info-awards" aria-haspopup="dialog" aria-controls="info-awards"><span class="guide-label"><strong>個人賞・優勝発表</strong><small>12/24〜29｜審査員賞と総合優勝</small></span><span aria-hidden="true">＋</span></button><dialog class="mag-sheet info-sheet has-article-art" id="info-awards" aria-labelledby="info-title-awards"><div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div><h2 id="info-title-awards">個人賞・優勝発表</h2><form method="dialog"><button type="submit" autofocus>閉じる</button></form></div><div class="sheet-content info-body award-body"><section aria-label="個人賞"><img class="article-illustration" src="https://assets.st-note.com/img/1794623771-C4byFeXt39jVGNmIS6YPA7Dc.png?width=1200" alt="こあく まこの告知イラスト：個人賞" fetchpriority="low" decoding="async"><p class="source-emphasis">12/24〜28に審査員が個人賞を発表。複数受賞もあり、総合優勝の加点になります。</p></section><section aria-label="優勝発表"><img class="article-illustration" src="https://assets.st-note.com/img/1794304467-t4B1M8uPzCLWVekR7cgs0X6q.png?width=1200" alt="こあく まこの告知イラスト：優勝発表" fetchpriority="low" decoding="async"><p class="source-emphasis">12/29発表。こあく まこが全応募作品から選出。個人賞を取っていない作品も対象です。優勝賞品は称号と1,000円のチップ。</p></section></div></dialog></section>
-<section class="guide-row"><button type="button" class="sheet-trigger info-trigger" data-mag-open="info-invite" aria-haspopup="dialog" aria-controls="info-invite"><span class="guide-label"><strong>一緒に楽しみませんか</strong></span><span aria-hidden="true">＋</span></button><dialog class="mag-sheet info-sheet has-article-art" id="info-invite" aria-labelledby="info-title-invite"><div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div><h2 id="info-title-invite">一緒に楽しみませんか</h2><form method="dialog"><button type="submit" autofocus>閉じる</button></form></div><div class="sheet-content info-body award-body"><a href="https://note.com/koakumako/n/n6c58c957d143" aria-label="一緒に楽しみませんか：コミュ障パラドックスの案内"><img class="article-illustration" src="https://assets.st-note.com/img/1794301856-gyDqmepCPdJNlYiQsOIh62GZ.png?width=1200" alt="こあく まこの告知イラスト：コミュ障パラドックスの企画案内" loading="lazy" decoding="async"></a></div></dialog></section>
+</ul></div></div></dialog></section><section class="guide-row"><button type="button" class="sheet-trigger info-trigger" data-mag-open="info-entry" aria-haspopup="dialog" aria-controls="info-entry"><span class="guide-label"><strong>応募方法・注意事項</strong><small>12/1〜12/20 23:59｜1人1作品</small></span><span aria-hidden="true">＋</span></button><dialog class="mag-sheet info-sheet" id="info-entry" aria-labelledby="info-title-entry"><div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div><h2 id="info-title-entry">応募方法・注意事項</h2><form method="dialog"><button type="submit" autofocus>閉じる</button></form></div><div class="sheet-content panel-story"><figure class="panel-art"><img class="article-illustration" src="panels/entry.webp" width="1122" height="1402" alt="こあく まこの告知イラスト：応募方法" loading="lazy" decoding="async"></figure><div class="panel-copy"><section><h3>😈 応募方法</h3><p>募集期間：12月1日（火）〜12月20日（日）23:59</p><p>参加方法はとっても簡単！</p><p>① コミュ障エピソードを作品にする<br>文章でも、イラストでも、漫画でも、動画でも！<br>表現方法は自由です。<br>② noteに新しい記事として投稿する<br>募集期間中に、新規記事として公開してください。<br>③ 指定ハッシュタグをつける<br><a href="https://note.com/hashtag/%E3%82%AD%E3%83%B3%E3%82%B0%E3%82%AA%E3%83%96%E3%82%B3%E3%83%9F%E3%83%A5%E9%9A%9C2026" id="entry-tag">#キングオブコミュ障2026</a></p><p>これでエントリー完了！🎉</p><p>共同マガジン「コミュ障パラドックス」に参加していなくても大丈夫！<br>初めましての方も、誰でも参加できます。</p></section><section><h3>⚠️ 応募時の注意事項</h3><ul><li>応募は1人1作品までです。</li><li>12月1日〜20日に新規投稿された記事のみ対象です。</li><li>過去記事へのハッシュタグ追加は対象外です。</li><li>作品は無料で閲覧できる状態にしてください。</li></ul><a class="link" id="guide" hidden>主催の大会案内を読む</a></section></div></div></dialog></section><section class="guide-row"><button type="button" class="sheet-trigger info-trigger" data-mag-open="info-judging" aria-haspopup="dialog" aria-controls="info-judging"><span class="guide-label"><strong>審査について</strong><small>「スキ」は作品を確認した印。</small></span><span aria-hidden="true">＋</span></button><dialog class="mag-sheet info-sheet" id="info-judging" aria-labelledby="info-title-judging"><div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div><h2 id="info-title-judging">審査について</h2><form method="dialog"><button type="submit" autofocus>閉じる</button></form></div><div class="sheet-content panel-story"><div class="panel-judges"><img class="article-illustration" src="judges/wise_rat6355.webp" width="700" height="237" alt="雪綴 ゆき" loading="lazy" decoding="async"><img class="article-illustration" src="judges/araya_noen2018.webp" width="700" height="238" alt="あらや農園" loading="lazy" decoding="async"><img class="article-illustration" src="judges/wnotebook2.webp" width="700" height="236" alt="みちばらん" loading="lazy" decoding="async"><img class="article-illustration" src="judges/second__career.webp" width="700" height="233" alt="Liliscend" loading="lazy" decoding="async"><img class="article-illustration" src="judges/ss_yr.webp" width="700" height="240" alt="無名S note" loading="lazy" decoding="async"></div><div class="panel-copy"><p>投稿された作品から順次審査。審査員の「スキ」は確認の印で、受賞や高評価の意味ではありません。審査員はコメントを残しません。</p><p>文章・イラストなど形式による優劣はなく、各審査員の感性で選びます。</p></div></div></dialog></section><section class="guide-row"><button type="button" class="sheet-trigger info-trigger" data-mag-open="info-awards" aria-haspopup="dialog" aria-controls="info-awards"><span class="guide-label"><strong>個人賞・優勝発表</strong><small>12/24〜29｜審査員賞と総合優勝</small></span><span aria-hidden="true">＋</span></button><dialog class="mag-sheet info-sheet" id="info-awards" aria-labelledby="info-title-awards"><div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div><h2 id="info-title-awards">個人賞・優勝発表</h2><form method="dialog"><button type="submit" autofocus>閉じる</button></form></div><div class="sheet-content panel-story"><section aria-label="個人賞" class="award-chapter"><img class="article-illustration" src="panels/individual-award.webp" width="1312" height="1199" alt="こあく まこの告知イラスト：個人賞" loading="lazy" decoding="async"><p class="panel-copy">12/24〜28に審査員が個人賞を発表。複数受賞もあり、総合優勝の加点になります。</p></section><section aria-label="優勝発表" class="award-chapter"><img class="article-illustration" src="panels/champion.webp" width="1122" height="1402" alt="こあく まこの告知イラスト：優勝発表" loading="lazy" decoding="async"><p class="panel-copy">12/29発表。こあく まこが全応募作品から選出。個人賞を取っていない作品も対象です。優勝賞品は称号と1,000円のチップ。</p></section></div></dialog></section>
+<section class="guide-row"><button type="button" class="sheet-trigger info-trigger" data-mag-open="info-invite" aria-haspopup="dialog" aria-controls="info-invite"><span class="guide-label"><strong><span>一緒に企画を</span><span>楽しみませんか？</span></strong></span><span aria-hidden="true">＋</span></button><dialog class="mag-sheet info-sheet" id="info-invite" aria-labelledby="info-title-invite"><div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div><h2 id="info-title-invite">一緒に企画を楽しみませんか？</h2><form method="dialog"><button type="submit" autofocus>閉じる</button></form></div><div class="sheet-content panel-story"><a href="https://note.com/koakumako/n/n6c58c957d143" aria-label="一緒に企画を楽しみませんか？ コミュ障パラドックスの案内を読む"><img class="article-illustration" src="panels/invite.webp" width="1247" height="1261" alt="一緒に企画を楽しみませんか？ こあく まこの共同マガジンの企画案内" loading="lazy" decoding="async"></a><div class="panel-copy"><p><a href="https://note.com/koakumako/n/n6c58c957d143">コミュ障パラドックスの企画案内を読む</a></p></div></div></dialog></section>
 </div><section class="judges guide-judges" aria-labelledby="judges"><h2 id="judges">審査員／発表日</h2><div class="judge-grid">
 <a class="judge-card" href="https://note.com/wise_rat6355" aria-label="雪綴 ゆき、個人賞発表予定 12/24"><div class="judge-art"><img src="judges/wise_rat6355.webp" width="700" height="237" alt="" decoding="async"></div><time class="judge-date" datetime="2026-12-24">12/24</time></a>
 <a class="judge-card" href="https://note.com/araya_noen2018" aria-label="あらや農園、個人賞発表予定 12/25"><div class="judge-art"><img src="judges/araya_noen2018.webp" width="700" height="238" alt="" decoding="async"></div><time class="judge-date" datetime="2026-12-25">12/25</time></a>
@@ -843,12 +897,29 @@ body:has(#works-list-panel[open]){overflow:hidden}
 </dialog><noscript><p>作品の表示にはJavaScriptを有効にしてください。</p></noscript></section>
 
 <section class="wrap community-links" aria-label="こあく まこのリンクと制作クレジット"><div class="mako-links"><a class="mako-link" href="https://note.com/koakumako/membership"><img src="links/membership.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>メンバーシップ</strong></a><a class="mako-link" href="https://note.com/koakumako/n/n6c58c957d143"><img src="samples/mako-paradox.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>コミュ障パラドックス</strong></a><a class="mako-link" href="https://note.com/koakumako/n/nc46e71139da1"><img src="samples/mako-palette.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>COLOR PALETTE</strong></a></div><div class="credit-links"><a class="credit-tile producer-tile" href="https://note.com/ss_yr"><img class="credit-character credit-white" src="mumeis-white-devil.webp" width="254" height="390" alt="" loading="lazy" decoding="async"><span class="credit-words"><span>作成・編集</span><strong>無名S note</strong></span><img class="credit-character credit-black" src="mumeis-black-devil.webp" width="254" height="390" alt="" loading="lazy" decoding="async"></a><button class="credit-tile" type="button" data-mag-open="mag-sheet-1" aria-haspopup="dialog" aria-controls="mag-sheet-1"><strong>無名S note</strong><span>共同マガジン</span></button></div></section>
-<dialog class="mag-sheet" id="mag-sheet-1" aria-labelledby="sheet-title-1"><div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div><h2 id="sheet-title-1">無名S note 共同マガジン｜固定記事</h2><form method="dialog"><button type="submit" aria-label="閉じる" autofocus>閉じる</button></form></div><div class="sheet-content"><section class="mag-panel mag-panel-1"><ul class="pinned-gallery"><li><a class="pinned-tile" href="https://note.com/ss_yr/n/n25eec9b16e76" aria-label="共マガ 〖魔法の入口🚪〗"><img src="links/n25eec9b16e76.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>共マガ 〖魔法の入口🚪〗</strong></a></li><li><a class="pinned-tile" href="https://note.com/ss_yr/n/nf231cbf7d401" aria-label="物語で稼ぐnote文芸室🖊 共同マガジン【N6️⃣0️⃣】"><img src="links/nf231cbf7d401.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>物語で稼ぐnote文芸室🖊 共同マガジン【N6️⃣0️⃣】</strong></a></li><li><a class="pinned-tile" href="https://note.com/ss_yr/n/ne765a61c80c4" aria-label="AI CREATIVE WORKS 共マガ"><img src="links/ne765a61c80c4.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>AI CREATIVE WORKS 共マガ</strong></a></li><li><a class="pinned-tile" href="https://note.com/ss_yr/n/nb2fc1f965d50" aria-label="無名S note 【WORDS BOOST】"><img src="links/nb2fc1f965d50.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>無名S note 【WORDS BOOST】</strong></a></li><li><a class="pinned-tile" href="https://note.com/ss_yr/n/na663378740e1" aria-label="Spotlight BOOST 無名S note 共マガ N62"><img src="links/na663378740e1.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>Spotlight BOOST 無名S note 共マガ N62</strong></a></li><li><a class="pinned-tile" href="https://note.com/ss_yr/n/nbe2eb83a264e" aria-label="無名℃S Room参加者募集"><img src="links/nbe2eb83a264e.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>無名℃S Room参加者募集</strong></a></li><li><a class="pinned-tile" href="https://note.com/ss_yr/n/ne1d996b71167" aria-label="無名℃S Room"><img src="links/ne1d996b71167.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>無名℃S Room</strong></a></li><li><a class="pinned-tile" href="https://note.com/ss_yr/n/nf440aa830214" aria-label="LIFE CARE BOOST 共同マガジン"><img src="links/nf440aa830214.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>LIFE CARE BOOST 共同マガジン</strong></a></li><li><a class="pinned-tile" href="https://note.com/ss_yr/n/n5a3a54873adc" aria-label="共マガ【WORKING MOM SHIFT】 仕事も暮らしも、自分らしく"><img src="links/n5a3a54873adc.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>共マガ【WORKING MOM SHIFT】 仕事も暮らしも、自分らしく</strong></a></li><li><a class="pinned-tile" href="https://note.com/ss_yr/n/n20f4f221601d" aria-label="収益化戦略│〖note収益ラボ〗共同マガジン"><img src="links/n20f4f221601d.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>収益化戦略│〖note収益ラボ〗共同マガジン</strong></a></li><li><a class="pinned-tile" href="https://note.com/ss_yr/n/n53e85dc5ed9d" aria-label="〖共同マガジン再始動〗収益ラボ／有料記事ショーケース《S9️⃣》"><img src="links/n53e85dc5ed9d.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>〖共同マガジン再始動〗収益ラボ／有料記事ショーケース《S9️⃣》</strong></a></li><li><a class="pinned-tile" href="https://note.com/ss_yr/n/n00139a00c0f4" aria-label="Monetize Crew／有料記事SELECT"><img src="links/n00139a00c0f4.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>Monetize Crew／有料記事SELECT</strong></a></li><li><a class="pinned-tile" href="https://note.com/ss_yr/n/ndc8b9910ba67" aria-label="無名S note 〖タ◯ミーしか勝たん。〗共同マガジン（メンバー限定）"><img src="links/ndc8b9910ba67.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>無名S note 〖タ◯ミーしか勝たん。〗共同マガジン（メンバー限定）</strong></a></li><li><a class="pinned-tile" href="https://note.com/ss_yr/n/n796f5377635f" aria-label="👻〚自称No.1タイミーレビュアー〛直雇用を断り続けた理由と行く末とは？#あの日の仕事をきっかけに"><img src="links/n796f5377635f.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>👻〚自称No.1タイミーレビュアー〛直雇用を断り続けた理由と行く末とは？#あの日の仕事をきっかけに</strong></a></li><li><a class="pinned-tile" href="https://note.com/ss_yr/n/nc14eb3f2ea9f" aria-label="【言葉と行動、その間にあるもの】  第2回スキ動画コンテスト『夏の陣』🏖 "><img src="links/nc14eb3f2ea9f.webp" alt="" width="640" height="335" loading="lazy" decoding="async"><strong>【言葉と行動、その間にあるもの】  第2回スキ動画コンテスト『夏の陣』🏖 </strong></a></li></ul></section></div></dialog>
+<dialog class="mag-sheet" id="mag-sheet-1" aria-labelledby="sheet-title-1"><div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div><h2 id="sheet-title-1">無名S note 共同マガジン｜固定記事</h2><form method="dialog"><button type="submit" aria-label="閉じる" autofocus>閉じる</button></form></div><div class="sheet-content"><section class="mag-panel mag-panel-1"><ul class="pinned-gallery">
+<li class="pinned-tile" data-magazine="mf7c9271b4e5e"><a class="pin-cover" href="https://note.com/ss_yr/n/ne1d996b71167" aria-label="2️⃣無名℃S×ゼンラーマン BOOST Room｜固定記事｜🚨【名称変更】無名℃S Room｜ゼンラーマンBOOST！"><img src="links/ne1d996b71167.webp" width="640" height="335" loading="lazy" decoding="async" alt=""><small>固定記事</small></a><a class="pin-name" href="https://note.com/ss_yr/m/mf7c9271b4e5e"><strong>2️⃣無名℃S×ゼンラーマン BOOST Room</strong></a></li>
+<li class="pinned-tile" data-magazine="mc311c8aba7e2"><a class="pin-cover" href="https://note.com/ss_yr/n/nf440aa830214" aria-label="3️⃣ LIFE CARE BOOST 共同マガジン｜固定記事｜LIFE CARE BOOST 共同マガジン"><img src="links/nf440aa830214.webp" width="640" height="335" loading="lazy" decoding="async" alt=""><small>固定記事</small></a><a class="pin-name" href="https://note.com/ss_yr/m/mc311c8aba7e2"><strong>3️⃣ LIFE CARE BOOST 共同マガジン</strong></a></li>
+<li class="pinned-tile" data-magazine="m642b82518aeb"><a class="pin-cover" href="https://note.com/ss_yr/n/n25eec9b16e76" aria-label="共マガ 『魔法の入口🚪』🪄｜固定記事｜共マガ 【魔法の入口🚪】"><img src="links/n25eec9b16e76.webp" width="640" height="335" loading="lazy" decoding="async" alt=""><small>固定記事</small></a><a class="pin-name" href="https://note.com/ss_yr/m/m642b82518aeb"><strong>共マガ 『魔法の入口🚪』🪄</strong></a></li>
+<li class="pinned-tile" data-magazine="md481a16210b9"><a class="pin-cover" href="https://note.com/ss_yr/n/na663378740e1" aria-label="2️⃣無名S note Spotlight BOOST｜固定記事｜【 Spotlight BOOST 】 無名S note   共マガ N62"><img src="links/na663378740e1.webp" width="640" height="335" loading="lazy" decoding="async" alt=""><small>固定記事</small></a><a class="pin-name" href="https://note.com/ss_yr/m/md481a16210b9"><strong>2️⃣無名S note Spotlight BOOST</strong></a></li>
+<li class="pinned-tile" data-magazine="mca2c344a0f50"><a class="pin-cover" href="https://note.com/ss_yr/n/nbe2eb83a264e" aria-label="3️⃣無名℃S Room 仲間がみつかる共同マガジン｜固定記事｜無名℃S Room参加者募集！⚠️希望者には共同マガジンへのご招待特典あり😆 ご購入後、コメントまで！"><img src="links/nbe2eb83a264e.webp" width="640" height="336" loading="lazy" decoding="async" alt=""><small>固定記事</small></a><a class="pin-name" href="https://note.com/ss_yr/m/mca2c344a0f50"><strong>3️⃣無名℃S Room 仲間がみつかる共同マガジン</strong></a></li>
+<li class="pinned-tile" data-magazine="m95b78222e9b9"><a class="pin-cover" href="https://note.com/ss_yr/n/ne765a61c80c4" aria-label="3️⃣AI CREATIVE WORKS 共マガ｜固定記事｜AI CREATIVE WORKS　共マガ"><img src="links/ne765a61c80c4.webp" width="640" height="335" loading="lazy" decoding="async" alt=""><small>固定記事</small></a><a class="pin-name" href="https://note.com/ss_yr/m/m95b78222e9b9"><strong>3️⃣AI CREATIVE WORKS 共マガ</strong></a></li>
+<li class="pinned-tile" data-magazine="ma7a2c6649fa2"><a class="pin-cover" href="https://note.com/ss_yr/n/n53e85dc5ed9d" aria-label="収益ラボ／有料記事ショーケース【共同マガジン】｜固定記事｜【共同マガジン再始動】収益ラボ／有料記事ショーケース《S9️⃣》"><img src="links/n53e85dc5ed9d.webp" width="640" height="335" loading="lazy" decoding="async" alt=""><small>固定記事</small></a><a class="pin-name" href="https://note.com/ss_yr/m/ma7a2c6649fa2"><strong>収益ラボ／有料記事ショーケース【共同マガジン】</strong></a></li>
+<li class="pinned-tile" data-magazine="m7f7032fb7065"><a class="pin-cover" href="https://note.com/ss_yr/n/nb2fc1f965d50" aria-label="2️⃣WORDS BOOST あなたの言葉に、加速を。共マガ｜固定記事｜無名S note 【WORDS BOOST】 "><img src="links/nb2fc1f965d50.webp" width="640" height="335" loading="lazy" decoding="async" alt=""><small>固定記事</small></a><a class="pin-name" href="https://note.com/ss_yr/m/m7f7032fb7065"><strong>2️⃣WORDS BOOST あなたの言葉に、加速を。共マガ</strong></a></li>
+<li class="pinned-tile" data-magazine="m27c5946c6611"><a class="pin-cover" href="https://note.com/ss_yr/n/nf231cbf7d401" aria-label="1️⃣【物語で稼ぐnote文芸室】共同マガジン｜固定記事｜物語で稼ぐnote文芸室🖊 共同マガジン【N6️⃣0️⃣】"><img src="links/nf231cbf7d401.webp" width="640" height="335" loading="lazy" decoding="async" alt=""><small>固定記事</small></a><a class="pin-name" href="https://note.com/ss_yr/m/m27c5946c6611"><strong>1️⃣【物語で稼ぐnote文芸室】共同マガジン</strong></a></li>
+<li class="pinned-tile" data-magazine="m8b2a6058aa58"><a class="pin-cover" href="https://note.com/ss_yr/n/nc14eb3f2ea9f" aria-label="スキのお礼がしたいとです😭【無名S note】SELECT｜固定記事｜【言葉と行動、その間にあるもの】  第2回スキ動画コンテスト『夏の陣』🏖 "><img src="links/nc14eb3f2ea9f.webp" width="640" height="335" loading="lazy" decoding="async" alt=""><small>固定記事</small></a><a class="pin-name" href="https://note.com/ss_yr/m/m8b2a6058aa58"><strong>スキのお礼がしたいとです😭【無名S note】SELECT</strong></a></li>
+<li class="pinned-tile" data-magazine="mbe79c0d9105c"><a class="pin-cover" href="https://note.com/ss_yr/n/n20f4f221601d" aria-label="note収益ラボ｜収益化戦略【共同マガジン】｜固定記事｜収益化戦略│【note収益ラボ】共同マガジン 《N6️⃣1️⃣》"><img src="links/n20f4f221601d.webp" width="640" height="335" loading="lazy" decoding="async" alt=""><small>固定記事</small></a><a class="pin-name" href="https://note.com/ss_yr/m/mbe79c0d9105c"><strong>note収益ラボ｜収益化戦略【共同マガジン】</strong></a></li>
+<li class="pinned-tile" data-magazine="m32528b24bba4"><a class="pin-cover" href="https://note.com/ss_yr/n/n00139a00c0f4" aria-label="2️⃣【Monetize Crew】有料記事SELECT｜固定記事｜【Monetize Crew】／有料記事SELECT｜共同マガジン"><img src="links/n00139a00c0f4.webp" width="640" height="335" loading="lazy" decoding="async" alt=""><small>固定記事</small></a><a class="pin-name" href="https://note.com/ss_yr/m/m32528b24bba4"><strong>2️⃣【Monetize Crew】有料記事SELECT</strong></a></li>
+<li class="pinned-tile" data-magazine="m74b154cd7893"><a class="pin-cover" href="https://note.com/ss_yr/n/n796f5377635f" aria-label="⚠️【無名S note 泥くさ部】⚠️｜固定記事｜👻〚自称No.1タイミーレビュアー〛直雇用を断り続けた理由と行く末とは？#あの日の仕事をきっかけに"><img src="links/n796f5377635f.webp" width="640" height="335" loading="lazy" decoding="async" alt=""><small>固定記事</small></a><a class="pin-name" href="https://note.com/ss_yr/m/m74b154cd7893"><strong>⚠️【無名S note 泥くさ部】⚠️</strong></a></li>
+<li class="pinned-tile" data-magazine="m8d6e2d4322c8"><a class="pin-cover" href="https://note.com/ss_yr/n/n5a3a54873adc" aria-label="WORKING MOM SHIFT｜無名S note｜固定記事｜2️⃣共マガ【WORKING MOM SHIFT】 仕事も暮らしも、自分らしく"><img src="links/n5a3a54873adc.webp" width="640" height="335" loading="lazy" decoding="async" alt=""><small>固定記事</small></a><a class="pin-name" href="https://note.com/ss_yr/m/m8d6e2d4322c8"><strong>WORKING MOM SHIFT｜無名S note</strong></a></li>
+<li class="pinned-tile" data-magazine="m16580951510b"><a class="pin-cover" href="https://note.com/ss_yr/n/ndc8b9910ba67" aria-label="タ◯ミーしか勝たんのよ…｜固定記事｜無名S note 【タ◯ミーしか勝たん。】共同マガジン"><img src="links/ndc8b9910ba67.webp" width="640" height="335" loading="lazy" decoding="async" alt=""><small>固定記事</small></a><a class="pin-name" href="https://note.com/ss_yr/m/m16580951510b"><strong>タ◯ミーしか勝たんのよ…</strong></a></li>
+<li class="pinned-tile" data-magazine="m535c97031825"><a class="pin-cover" href="https://note.com/ss_yr/m/m535c97031825" aria-label="【記事追加NG】リコピンさん ありがとう さようなら｜固定記事なし｜【記事追加NG】リコピンさん ありがとう さようなら"><img src="links/m535c97031825.webp" width="960" height="341" loading="lazy" decoding="async" alt=""><small>固定記事なし</small></a><a class="pin-name" href="https://note.com/ss_yr/m/m535c97031825"><strong>【記事追加NG】リコピンさん ありがとう さようなら</strong></a></li>
+</ul></section></div></dialog>
 <dialog class="art-zoom install-guide" id="install-guide" aria-labelledby="install-title"><header><h2 id="install-title">ホーム画面に追加</h2><form method="dialog"><button autofocus type="submit">閉じる ×</button></form></header><div class="install-copy"><p id="install-steps"></p><p>非公開版へのアクセス権は変わりません。</p></div></dialog>
 <dialog class="art-zoom" id="art-zoom" aria-labelledby="art-title"><header><h2 id="art-title"></h2><form method="dialog"><button autofocus type="submit">閉じる ×</button></form></header><div class="art-stage"><img alt=""></div></dialog>
 </main><footer class="wrap"><p>「見たよ」と☆はこのブラウザに保存されます。審査・投票には反映されません。</p></footer>
 <script id="exhibit-data" type="application/json">
-{"preview":true,"guideUrl":"","works":[],"samples":[{"id":"n8c03103e9874","title":"はじめまして。こあく まこです。｜はじめてのnote","author":"こあく まこ","url":"https://note.com/koakumako/n/n8c03103e9874"},{"id":"nbf4997ae2561","title":"ただの暇つぶしだった、この世界で。","author":"こあく まこ","url":"https://note.com/koakumako/n/nbf4997ae2561"},{"id":"n45852fd5dae9","title":"Unchanging World, Surviving You｜変わらない世界と君への願い","author":"こあく まこ","url":"https://note.com/koakumako/n/n45852fd5dae9"}]}
+{"preview":true,"guideUrl":"","works":[],"samples":[{"id":"n8c03103e9874","title":"はじめまして。こあく まこです。｜はじめてのnote","author":"こあく まこ","url":"https://note.com/koakumako/n/n8c03103e9874"}]}
 </script>
 <script>
 (()=>{'use strict';
@@ -865,20 +936,21 @@ const id=w=>config.preview?'demo:'+w.id:safeNote(w.url);
 function save(key,set){try{localStorage.setItem(key,JSON.stringify([...set]));}catch{$('footer p').textContent='このブラウザでは保存できません。表示中のみ有効です。'}}
 function toggle(set,k,key){set.has(k)?set.delete(k):set.add(k);save(key,set);}
 const fallback='mako-announcement-mobile.webp';
-const sampleCovers={"n8c03103e9874": "samples/n8c03103e9874.webp", "nbf4997ae2561": "samples/nbf4997ae2561.webp", "n45852fd5dae9": "samples/n45852fd5dae9.webp"};
+const sampleCovers={n8c03103e9874:'samples/n8c03103e9874.webp'};
+const carouselCapacity = 6;
 let currentPool=[];
 function draw(restore){const keys=norm(field.value).trim().split(/\s+/).filter(Boolean),pool=works.filter(w=>{
 const k=id(w);
 return (filter==='all'||(filter==='read'&&seen.has(k))||(filter==='unread'&&!seen.has(k))||(filter==='favorites'&&favorites.has(k)))&&keys.every(key=>norm(w.title+' '+w.author).includes(key));
 });
 currentPool=pool;
-index=pool.length?((index%pool.length)+pool.length)%pool.length:0;
+index = pool.length > carouselCapacity ? ((index % pool.length) + pool.length) % pool.length : 0;
 grid.className='grid '+view;grid.replaceChildren();
 $('#status').textContent=pool.length+'件'+(config.preview?'の見本':'の作品');
-$('#stepper').hidden=view!=='carousel'||pool.length<2;
+$('#stepper').hidden = view !== 'carousel' || pool.length <= carouselCapacity;
 $('#position').textContent=(index+1)+' / '+pool.length;
 $('#empty').hidden=pool.length>0;$('#empty').textContent=works.length?'条件に合う作品がありません。':'公開を確認した応募作品から、順次ここに並びます。';
-const visible=view==='carousel'?Array.from({length:Math.min(3,pool.length)},(_,i)=>pool[(index+i)%pool.length]):pool;
+const visible=view==='carousel'?Array.from({length:Math.min(carouselCapacity,pool.length)},(_,i)=>pool[(index+i)%pool.length]):pool;
 let focus=null;
 for(const [i,w] of visible.entries()){
 const k=id(w),card=el('article','card'),cover=coverBase(w.cover),url=safeNote(w.url);
@@ -894,17 +966,24 @@ b.onclick=()=>{toggle(set,k,key);draw([k,type]);};if(restore?.[0]===k&&restore[1
 }
 card.append(row);grid.append(card);
 }
+if (view === 'carousel' && visible.length && filter === 'all' && keys.length === 0) {
+  for (let slot = visible.length; slot < carouselCapacity; slot++) {
+    const blank = el('div', 'empty-slot');
+    blank.setAttribute('aria-hidden', 'true');
+    grid.append(blank);
+  }
+}
 if(restore)(focus||document.querySelector('[data-filter][aria-pressed="true"]')).focus({preventScroll:true});
 }
 function slide(step){
-if(view!=='carousel'||currentPool.length<2)return;
+if (view !== 'carousel' || currentPool.length <= carouselCapacity) return;
 index+=step;draw();
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&grid.animate){shiftAnimation?.cancel();shiftAnimation=grid.animate([{transform:'translateX('+(step*6)+'%)',opacity:.6},{transform:'translateX(0)',opacity:1}],{duration:210,easing:'ease-out'});}
 }
 let swipe=null,lastSwipe=0;
-grid.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&view==='carousel'&&!e.target.closest('button'))swipe={x:e.clientX,y:e.clientY,id:e.pointerId}});
+grid.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&view==='carousel'&&currentPool.length>carouselCapacity&&!e.target.closest('button'))swipe={x:e.clientX,y:e.clientY,id:e.pointerId}});
 grid.addEventListener('pointercancel',()=>{swipe=null});
-grid.addEventListener('pointerup',e=>{if(!swipe||swipe.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.2&&currentPool.length>1){lastSwipe=performance.now();slide(dx<0?1:-1)}});
+grid.addEventListener('pointerup',e=>{if(!swipe||swipe.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.2&&currentPool.length>carouselCapacity){lastSwipe=performance.now();slide(dx<0?1:-1)}});
 grid.addEventListener('click',e=>{if(lastSwipe&&performance.now()-lastSwipe<300){e.preventDefault();e.stopPropagation()}},true);
 $('#list-sample').hidden=!config.preview;$('#preview-badge').hidden=!config.preview;$('#sample-caption').hidden=!config.preview||works.length===0;$('.toolbar').hidden=$('#status').hidden=works.length===0;
 const installButton=$('.install-home'), installGuide=$('#install-guide'), installedMode=matchMedia('(display-mode: standalone)');
@@ -933,7 +1012,7 @@ zoom.addEventListener('close',()=>{zoomImage.removeAttribute('src');zoomTrigger?
 const guide=safeNote(config.guideUrl);if(guide){$('#guide').href=guide;$('#guide').hidden=false;}
 for(const trigger of document.querySelectorAll('[data-mag-open]')){
 const panel=document.getElementById(trigger.dataset.magOpen),grip=panel.querySelector('.sheet-grip');
-trigger.onclick=()=>{panel._launcher=trigger;panel.querySelector('.sheet-content').scrollTop=0;panel.showModal()};
+trigger.onclick=()=>{panel._launcher=trigger;panel.showModal();panel.querySelector('.sheet-content').scrollTop=0};
 panel.querySelector('form').addEventListener('submit',e=>{e.preventDefault();panel.close()});
 panel.addEventListener('click',e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)panel.close()}});
 panel.addEventListener('close',()=>{if(panel._launcher===trigger)trigger.focus({preventScroll:true})});
