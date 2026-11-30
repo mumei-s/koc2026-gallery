@@ -3,7 +3,8 @@
 
   const prefix = 'mumeis:koc2026:judging:v1:';
   const temporary = new Map();
-  const editor = buildEditor();
+  let enabled = false;
+  let editor;
   let activeId;
   let launcher;
 
@@ -24,6 +25,7 @@
   }
 
   function write(field, value) {
+    if (!enabled || !activeId || !editor?.open) return;
     const key = prefix + field + ':' + activeId;
     try {
       if (value) localStorage.setItem(key, value);
@@ -92,6 +94,7 @@
       document.dispatchEvent(new Event('koc-candidates-changed'));
     });
     dialog.addEventListener('close', () => {
+      if (dialog !== editor || dialog.open) return;
       const fallback = document.querySelector('[data-filter][aria-pressed="true"]');
       (launcher?.isConnected ? launcher : fallback)?.focus({preventScroll: true});
       activeId = null;
@@ -102,6 +105,7 @@
   }
 
   function open(button, work) {
+    if (!enabled || !button.isConnected) return;
     activeId = button.dataset.judgeMemo;
     launcher = button;
     editor.querySelector('.judge-memo-author').textContent = work.author;
@@ -110,7 +114,9 @@
     editor.querySelector('textarea').value = read('memo', activeId);
     editor.querySelector('[role="status"]').textContent = 'メモと審査候補は、このブラウザにだけ自動保存されます。';
     if (hasTemporaryChanges()) showStatus();
-    editor.showModal();
+    window.kocDialogs.show(editor, () => {
+      document.querySelector('[data-judge-memo="' + button.dataset.judgeMemo + '"]')?.click();
+    });
     editor.scrollTop = 0;
   }
 
@@ -133,6 +139,7 @@
   }
 
   window.addEventListener('storage', event => {
+    if (!enabled) return;
     if (event.key !== null && !event.key.startsWith(prefix)) return;
     const [field, id] = event.key?.slice(prefix.length).split(':') || [];
     if (event.key && (!['memo', 'candidate'].includes(field) || !/^n[\da-f]+$/.test(id))) return;
@@ -144,5 +151,24 @@
     if (!field || field === 'candidate') document.dispatchEvent(new Event('koc-candidates-changed'));
   });
 
-  window.kocJudgeMemo = {createButton, isCandidate: work => read('candidate', articleId(work)) === '1'};
+  function setEnabled(value) {
+    if (enabled === value) return;
+    enabled = value;
+    if (enabled) {
+      editor = buildEditor();
+    } else {
+      if (editor.open) editor.close();
+      editor.remove();
+      editor = null;
+      activeId = null;
+      launcher = null;
+    }
+  }
+
+  window.kocJudgeMemo = {
+    get enabled() { return enabled; },
+    setEnabled,
+    createButton,
+    isCandidate: work => enabled && read('candidate', articleId(work)) === '1'
+  };
 })();

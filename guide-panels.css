@@ -3,18 +3,29 @@
   --film-perforations: repeating-linear-gradient(180deg, #e6caeb88 0 3px, transparent 3px 8px);
   --film-rule: linear-gradient(90deg, transparent, #9262a6 18%, #e0c7e5 50%, #9262a6 82%, transparent);
 }
-.works-section {
+section.works-section,
+section.community-links {
   position: relative;
 }
-section.works-section { margin-top: 6px; padding-top: 8px; }
-section.community-links { position: relative; margin-top: 8px; padding-top: 10px; }
+section.works-section {
+  margin-top: clamp(17px, 2.2vw, 29px);
+  padding-top: clamp(21px, 2.5vw, 34px);
+  --divider-gem: #dfc5fa;
+  --divider-edge: #9b79bb;
+}
+section.community-links {
+  margin-top: clamp(20px, 2.6vw, 34px);
+  padding-top: clamp(24px, 3vw, 39px);
+  --divider-gem: #ffdda6;
+  --divider-edge: #c88e69;
+}
 .works-section::before,
 .community-links::before {
   position: absolute;
   content: "";
   pointer-events: none;
   inset: 0 0 auto;
-  height: 3px;
+  height: 5px;
 }
 .works-section::before {
   background: linear-gradient(90deg, transparent, #9172af 12%, #e4d6ff 48%, #9a7eb8 84%, transparent)
@@ -27,6 +38,20 @@ section.community-links { position: relative; margin-top: 8px; padding-top: 10px
     center / 100% 1px no-repeat,
     repeating-linear-gradient(115deg, transparent 0 6px, #e8b582 6px 8px, transparent 8px 13px)
     center / 100% 3px no-repeat;
+}
+.works-section::after,
+.community-links::after {
+  position: absolute;
+  content: "";
+  top: 2.5px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 1px solid var(--divider-edge);
+  background: var(--divider-gem);
+  box-shadow: -6px 6px 0 -2px var(--divider-edge), 6px -6px 0 -2px var(--divider-edge);
 }
 .guide-layout .guide-judges .judge-card {
   background: var(--film-perforations) 2px top / 2px 100% no-repeat,

@@ -1,3 +1,28 @@
+#judging-mode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3em;
+}
+#judging-mode::before {
+  content: "";
+  flex: none;
+  width: 1.55em;
+  height: .9em;
+  border: 1px solid #b89cbe;
+  border-radius: 1em;
+  background: radial-gradient(circle at .43em 50%, #d7c2dc .29em, transparent .33em) #2b1e34;
+}
+#judging-mode[aria-checked="true"] {
+  color: #ffdfaa;
+  border-color: #dfbd80;
+  background: #3d2b40;
+}
+#judging-mode[aria-checked="true"]::before {
+  border-color: #f3d39e;
+  background: radial-gradient(circle at calc(100% - .43em) 50%, #39223f .29em, transparent .33em) #f2d29d;
+}
+
 #grid .judge-memo-trigger[data-has-memo],
 #grid .judge-memo-trigger[data-is-candidate] {
   border-color: #dfbd80;
