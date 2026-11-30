@@ -158,3 +158,6 @@ section.community-links { position: relative; margin-top: 8px; padding-top: 10px
   padding: 3px 9px;
   font-size: clamp(14px, 3.4vw, 18px);
 }
+.pinned-gallery .mag-direct { display: flex; flex: 1; flex-direction: column; color: inherit; text-decoration: none; }
+.pinned-gallery .mag-direct img { object-fit: contain; background: #1a1022; }
+.pinned-gallery .mag-direct:is(:hover, :focus-visible) .pin-name { text-decoration: underline; }
