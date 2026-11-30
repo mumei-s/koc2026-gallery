@@ -357,7 +357,7 @@ section[aria-labelledby="works"] .status{margin:3px 0}
 .producer-character{width:clamp(57px,7.8vw,115px);height:clamp(88px,11vw,146px)}
 .art-trigger{position:relative;display:block;padding:0;border:0;background:none;cursor:zoom-in;min-width:0;color:inherit}
 .hero .organizer-portrait,.producer-art{grid-area:1/2/3/3;align-self:center;position:relative}
-.cover-art{width:100%;height:100%}
+.cover-art{width:100%;height:100%}.contest-article-link{display:block}.contest-article-link:focus-visible{outline:2px solid #f5cfff;outline-offset:-3px}
 .art-zoom{position:fixed;inset:0;margin:auto;width:min(940px,calc(100% - 12px));height:fit-content;max-height:calc(100dvh - 12px);padding:0;border:2px solid #c395d9;border-radius:12px;background:#190f22;color:#ffedfc;overflow:auto}
 .art-zoom::backdrop{background:#08040ded}
 .art-zoom header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;border-bottom:1px solid #aa75c0;background:#261631}
@@ -965,7 +965,7 @@ body:has(#works-list-panel[open]){overflow:hidden}
 <main>
 <div class="hero"><div class="wrap hero-layout">
 <h1 class="sr-only">キング・オブ・コミュ障2026</h1>
-<figure class="contest-cover"><button type="button" class="cover-art art-trigger" data-art="mako-announcement.webp" data-caption="キング・オブ・コミュ障2026｜告知イラスト" aria-haspopup="dialog" aria-controls="art-zoom" aria-label="大会告知イラストを拡大"><picture><source type="image/avif" srcset="thumbs/cover-320.avif 320w, thumbs/cover-520.avif 520w, thumbs/cover-800.avif 800w, thumbs/cover-1240.avif 1240w" sizes="(min-width: 1412px) 810px, 58vw"><img src="mako-announcement.webp" srcset="mako-announcement-mobile.webp 640w, mako-announcement.webp 1240w" sizes="(min-width: 1412px) 810px, 58vw" width="1240" height="649" alt="こあく まこによるキング・オブ・コミュ障2026の告知サムネイル" fetchpriority="high"></picture></button></figure>
+<figure class="contest-cover"><a class="cover-art contest-article-link" href="https://note.com/koakumako/n/n62c7502a07fa" aria-label="大会告知イラストから主催の企画記事を読む"><picture><source type="image/avif" srcset="thumbs/cover-320.avif 320w, thumbs/cover-520.avif 520w, thumbs/cover-800.avif 800w, thumbs/cover-1240.avif 1240w" sizes="(min-width: 1412px) 810px, 58vw"><img src="mako-announcement.webp" srcset="mako-announcement-mobile.webp 640w, mako-announcement.webp 1240w" sizes="(min-width: 1412px) 810px, 58vw" width="1240" height="649" alt="こあく まこによるキング・オブ・コミュ障2026の告知サムネイル" fetchpriority="high"></picture></a></figure>
 <div class="campaign-credits">
 <button type="button" class="install-home" aria-haspopup="dialog" aria-controls="install-guide"><span aria-hidden="true">⌂</span> ホーム画面に追加</button>
 <div class="host-portrait-card">
@@ -994,11 +994,11 @@ body:has(#works-list-panel[open]){overflow:hidden}
 <a class="judge-card" href="https://note.com/second__career" aria-label="Liliscend、個人賞発表予定 12/27"><div class="judge-art"><picture><source type="image/avif" srcset="thumbs/second__career-220.avif 220w, thumbs/second__career-360.avif 360w, thumbs/second__career-520.avif 520w, thumbs/second__career-700.avif 700w" sizes="(min-width: 1412px) 585px, 42vw"><img src="judges/second__career.webp" width="700" height="233" alt="" decoding="async"></picture></div><time class="judge-date" datetime="2026-12-27">12/27</time></a>
 <a class="judge-card" href="https://note.com/ss_yr" aria-label="無名S note、個人賞発表予定 12/28"><div class="judge-art"><picture><source type="image/avif" srcset="thumbs/ss_yr-220.avif 220w, thumbs/ss_yr-360.avif 360w, thumbs/ss_yr-520.avif 520w, thumbs/ss_yr-700.avif 700w" sizes="(min-width: 1412px) 585px, 42vw"><img src="judges/ss_yr.webp" width="700" height="240" alt="" decoding="async"></picture></div><time class="judge-date" datetime="2026-12-28">12/28</time></a></div></section></div>
 <section class="wrap works-section" aria-labelledby="works"><div class="works-head">
-<div class="works-heading"><h2 id="works">みんなのエピソード</h2><p id="sample-caption" hidden><span class="keep-term">まこさんの見本記事です。</span><wbr><span class="keep-term">応募作品には</span><span class="keep-term">含みません。</span></p></div>
+<div class="works-heading"><h2 id="works">みんなのエピソード</h2><p id="sample-caption" hidden><span class="keep-term">主催・こあく まこの企画記事です。</span><wbr><span class="keep-term">応募作品には</span><span class="keep-term">含みません。</span></p></div>
 <div class="toolbar" hidden><label class="search"><span class="sr-only">作品名・作者名で探す</span><input type="search" id="search" placeholder="作品名・作者名で検索" autocomplete="off"></label><div class="modes" aria-label="表示形式"><button type="button" data-view="carousel" aria-pressed="true">カード</button><button type="button" data-view="list" aria-pressed="false" aria-haspopup="dialog" aria-controls="works-list-panel">一覧</button></div><div class="modes filters" role="group" aria-label="作品の絞り込みと審査モード"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="unread" aria-pressed="false">未読</button><button type="button" data-filter="read" aria-pressed="false">既読</button><button type="button" data-filter="favorites" aria-pressed="false">☆ お気に入り</button><button type="button" id="judging-mode" role="switch" aria-checked="false" hidden>審査モード</button><button type="button" data-filter="candidates" aria-pressed="false" hidden disabled>審査候補</button></div></div>
 <p id="status" class="sr-only" role="status" hidden></p></div>
 <div id="grid" class="grid carousel" aria-label="作品"></div><p id="empty" class="empty" hidden></p><div class="stepper" id="stepper" hidden><button type="button" id="prev" aria-label="前の作品へ">‹</button><span id="position" aria-live="polite"></span><button type="button" id="next" aria-label="次の作品へ">›</button></div><dialog id="works-list-panel" aria-labelledby="works-list-title">
-<div class="works-list-top"><h2 id="works-list-title">みんなの<wbr><b class="keep-term">エピソード</b><span>一覧</span><span id="list-sample" hidden>見本記事</span></h2><button type="button" class="works-list-close" autofocus>閉じる ×</button></div>
+<div class="works-list-top"><h2 id="works-list-title">みんなの<wbr><b class="keep-term">エピソード</b><span>一覧</span><span id="list-sample" hidden>企画記事</span></h2><button type="button" class="works-list-close" autofocus>閉じる ×</button></div>
 <div class="works-list-tools"></div><div class="works-list-scroll" aria-label="作品一覧" tabindex="0"></div>
 </dialog><noscript><p>作品の表示にはJavaScriptを有効にしてください。</p></noscript></section>
 
@@ -1035,7 +1035,7 @@ body:has(#works-list-panel[open]){overflow:hidden}
 <dialog class="art-zoom" id="art-zoom" aria-labelledby="art-title"><header><h2 id="art-title"></h2><form method="dialog"><button autofocus type="submit">閉じる ×</button></form></header><div class="art-stage"><img alt=""></div></dialog>
 </main><footer class="wrap"><p><span class="keep-term">「見たよ」</span>・<span class="keep-term">お気に入り</span>・<span class="keep-term">審査候補</span>・<span class="keep-term">審査メモ</span>は、<span class="keep-term">このブラウザ</span>に保存する<span class="keep-term">自分用の記録</span>です。</p></footer>
 <script id="exhibit-data" type="application/json">
-{"preview":true,"guideUrl":"","works":[],"samples":[{"id":"n8c03103e9874","title":"はじめまして。こあく まこです。｜はじめてのnote","author":"こあく まこ","url":"https://note.com/koakumako/n/n8c03103e9874"}]}
+{"preview":true,"guideUrl":"","works":[],"samples":[{"id":"n62c7502a07fa","title":"キング・オブ・コミュ障2026  12月1日エントリー開始！","author":"こあく まこ","url":"https://note.com/koakumako/n/n62c7502a07fa","cover":"https://assets.st-note.com/production/uploads/images/334526159/rectangle_large_type_2_d42f802ec9d7c0b1b630931a804a21eb.png"}]}
 </script>
 <script src="dialog-navigation.js"></script>
 <script src="judge-memo.js?v=3"></script>
@@ -1064,7 +1064,7 @@ return (filter==='all'||(filter==='read'&&seen.has(k))||(filter==='unread'&&!see
 currentPool=pool;
 index = pool.length > carouselCapacity ? ((index % pool.length) + pool.length) % pool.length : 0;
 grid.className='grid '+view;grid.replaceChildren();
-$('#status').textContent=pool.length+'件'+(config.preview?'の見本':'の作品');
+$('#status').textContent=pool.length+'件'+(config.preview?'の企画記事':'の作品');
 $('#stepper').hidden = view !== 'carousel' || pool.length <= carouselCapacity;
 $('#position').textContent=(index+1)+' / '+pool.length;
 $('#empty').hidden=pool.length>0;$('#empty').textContent=works.length?'条件に合う作品がありません。':'公開を確認した応募作品から、順次ここに並びます。';
@@ -1107,7 +1107,7 @@ const link=el(url?'a':'div','work-link');if(url){link.href=url;link.setAttribute
   image.src = sample || (cover ? cover + '?fit=bounds&format=webp&quality=80&width=' + widths[widths.length-1] : fallback);
   link.append(picture);
 }
-const body=el('div','body');body.append(el('p','by',w.author),el('h3',null,w.title));link.append(body);card.append(link);
+const body=el('div','body');body.append(el('p','by',(config.preview?'企画記事｜':'')+w.author),el('h3',null,w.title));link.append(body);card.append(link);
 const row=el('div','actions'),read=el('button','read-mark',seen.has(k)?(view==='list'?'✓ 済':'見たよ ✓'):'見たよ'),fav=el('button','star',favorites.has(k)?'★':'☆');
 for(const [b,type,set,key,label] of [[read,'read',seen,store,'見たよ'],[fav,'favorite',favorites,favoriteStore,'お気に入り切替']]){
 b.type='button';b.setAttribute('aria-pressed',String(set.has(k)));b.setAttribute('aria-label',label+'：'+w.title);
