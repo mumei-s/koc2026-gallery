@@ -989,6 +989,17 @@ body:has(#works-list-panel[open]){overflow:hidden}
 .article-divider::before,.article-divider::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,transparent,#c18de6)}
 .article-divider::after{transform:scaleX(-1)}
 #grid .participant-heading{font-size:clamp(21px,3.5vw,42px);line-height:1.15;color:var(--ink);font-family:var(--mako-heading);margin:1px 0 3px}
+#grid .article-film{grid-column:1/-1;min-width:0;margin:3px 0}
+.film-controls{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:0 0 4px}
+.film-label{font-weight:750;color:var(--accent);font-size:clamp(.75rem,2.8vw,1rem);margin-inline-end:auto}
+.film-controls button,.film-controls select{min-height:34px;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:#21152e;color:var(--ink);font-size:clamp(.75rem,2.8vw,.95rem)}
+.film-viewport{overflow:hidden;background:#170d22;border-block:4px dotted #a977bc80;padding:3px 0}
+.film-track,.film-set{display:flex;width:max-content}
+.film-set{gap:4px;padding-inline-end:4px}
+.film-track{animation:article-film-loop var(--film-duration,36s) linear infinite;animation-play-state:paused}
+.film-ready:not(.film-paused):not(.film-offscreen) .film-track{animation-play-state:running}
+.film-thumb{display:block;flex:none;width:clamp(94px,14vw,160px);height:auto;aspect-ratio:1.91;object-fit:contain;background:#23152e}
+@keyframes article-film-loop{to{transform:translateX(-50%)}}
 </style>
 <link rel="stylesheet" href="guide-panels.css?v=4">
 <link rel="stylesheet" href="judge-memo.css?v=3">
@@ -1088,6 +1099,34 @@ const fallback='mako-announcement-mobile.webp';
 const sampleCovers={n8c03103e9874:'samples/n8c03103e9874.webp'};
 const carouselCapacity = 6;
 let pageCount=1;
+const filmPrefs={};
+let filmObserver;
+function createFilm(key,label,articles){
+  const thumbs=[...new Set(articles.map(w=>coverBase(w.cover)).filter(Boolean))];
+  if(!thumbs.length)return null;
+  const pref=filmPrefs[key]??={speed:1,paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
+  const film=el('section','article-film');film.setAttribute('aria-label',label+'のフィルム');
+  const controls=el('div','film-controls');
+  controls.append(el('span','film-label','▥ '+label+'フィルム'));
+  const stop=el('button','film-stop'),speed=el('select','film-speed');
+  stop.type='button';stop.setAttribute('aria-label',label+'フィルムを停止・再生');speed.setAttribute('aria-label',label+'フィルムの速度');
+  ['低速','標準','高速'].forEach((name,i)=>{const o=el('option',null,name);o.value=i;speed.append(o);});
+  speed.value=pref.speed;controls.append(stop,speed);film.append(controls);
+  const viewport=el('div','film-viewport');viewport.setAttribute('aria-hidden','true');
+  const track=el('div','film-track'),set=el('div','film-set'),count=Math.max(thumbs.length,Math.ceil(12/thumbs.length)*thumbs.length);
+  const pending=[];
+  for(let i=0;i<count;i++){
+    const pic=el('img','film-thumb');pic.alt='';pic.width=240;pic.height=126;pic.decoding='async';
+    if(i<thumbs.length)pending.push(new Promise(resolve=>{pic.addEventListener('load',resolve,{once:true});pic.addEventListener('error',resolve,{once:true});}));
+    pic.src=thumbs[i%thumbs.length]+'?fit=bounds&format=webp&quality=76&width=240';set.append(pic);
+  }
+  track.append(set,set.cloneNode(true));viewport.append(track);film.append(viewport);
+  const refresh=()=>{film.classList.toggle('film-paused',pref.paused);film.style.setProperty('--film-duration',(count*[4.8,3.1,1.8][pref.speed])+'s');stop.textContent=pref.paused?'再生':'停止';stop.setAttribute('aria-pressed',String(pref.paused));};
+  stop.onclick=()=>{pref.paused=!pref.paused;refresh();};speed.onchange=()=>{pref.speed=Number(speed.value);refresh();};refresh();
+  Promise.all(pending).then(()=>film.classList.add('film-ready'));
+  if(typeof IntersectionObserver==='function'){filmObserver??=new IntersectionObserver(items=>items.forEach(item=>item.target.classList.toggle('film-offscreen',!item.isIntersecting)));film.classList.add('film-offscreen');filmObserver.observe(film);}
+  return film;
+}
 function draw(restore){const keys=norm(field.value).trim().split(/\s+/).filter(Boolean),pool=works.filter(w=>{
 const k=id(w);
 return (filter==='all'||(filter==='read'&&seen.has(k))||(filter==='unread'&&!seen.has(k))||(filter==='favorites'&&favorites.has(k))||(filter==='candidates'&&window.kocJudgeMemo?.isCandidate(w)))&&keys.every(key=>norm(w.title+' '+w.author).includes(key));
@@ -1098,14 +1137,18 @@ pageCount=Math.max(1,Math.ceil(submissions.length/carouselCapacity));
 index=Math.min(Math.max(index,0),pageCount-1);
 const participantPage=submissions.slice(index*carouselCapacity,(index+1)*carouselCapacity);
 const visible=view==='carousel'?[...intro,...participantPage]:[...intro,...submissions];
-grid.className='grid '+view;grid.replaceChildren();
+filmObserver?.disconnect();grid.className='grid '+view;grid.replaceChildren();
 const cardView=view==='carousel', showSlots=cardView&&filter==='all'&&keys.length===0;
 const introGrid=cardView?el('div','fixed-intro-grid'):grid;
 const participantGrid=cardView?el('div','participant-grid'):grid;
 if(cardView){
   if(intro.length||showSlots)grid.append(introGrid);
+  const introFilm=showSlots?createFilm('intro','企画・審査員',intro.flat()):null;
+  if(introFilm)grid.append(introFilm);
   const divider=el('div','article-divider','◆');divider.setAttribute('aria-hidden','true');grid.append(divider);
   const title=el('h3','entry-section-label participant-heading','参加者記事');title.id='participants';grid.append(title,participantGrid);
+  const participantFilm=showSlots?createFilm('participants','参加者',submissions.flat()):null;
+  if(participantFilm)grid.append(participantFilm);
 }
 const addSlots=(parent,n,cls)=>{for(let i=0;i<n;i++){const blank=el('div','gallery-slot '+cls);blank.setAttribute('aria-hidden','true');parent.append(blank);}};
 $('#works').textContent='企画記事・審査員記事';
