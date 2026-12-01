@@ -989,11 +989,17 @@ body:has(#works-list-panel[open]){overflow:hidden}
 .article-divider::before,.article-divider::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,transparent,#c18de6)}
 .article-divider::after{transform:scaleX(-1)}
 #grid .participant-heading{font-size:clamp(21px,3.5vw,42px);line-height:1.15;color:var(--ink);font-family:var(--mako-heading);margin:1px 0 3px}
-#grid .article-film{grid-column:1/-1;min-width:0;margin:3px 0}
-.film-controls{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:0 0 4px}
-.film-label{font-weight:750;color:var(--accent);font-size:clamp(.75rem,2.8vw,1rem);margin-inline-end:auto}
-.film-controls button,.film-controls select{min-height:34px;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:#21152e;color:var(--ink);font-size:clamp(.75rem,2.8vw,.95rem)}
-.film-viewport{overflow:hidden;background:#170d22;border-block:4px dotted #a977bc80;padding:3px 0}
+#grid .article-film{grid-column:1/-1;min-width:0;margin:5px 0;color:#f9e6ff;--film-glow:#c57cff;--film-accent:#f191d7}
+.film-controls{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:0 0 4px}
+.film-label{display:inline-flex;align-items:center;gap:6px;font-family:var(--mako-heading);font-weight:800;color:#f1d5ff;text-shadow:0 0 10px #c56cf296;font-size:clamp(.8rem,3vw,1.13rem);margin-inline-end:auto}
+.film-devil{display:inline-block;flex:none;width:29px;height:24px;background:linear-gradient(140deg,#f5c3ff,#c67df7 52%,#f584cf);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 28'%3E%3Cpath fill='black' d='M4 1c-1 5 0 9 3 12 0 6 4 10 9 10s9-4 9-10c3-3 4-7 3-12-2 4-4 6-7 7a9 9 0 0 0-10 0C8 7 6 5 4 1Zm6 12 5 2-4 1Zm12 0-1 3-4-1Z' fill-rule='evenodd'/%3E%3Cpath fill='none' stroke='black' stroke-width='2' d='M19 22c4 6 11 5 13-1'/%3E%3Cpath fill='black' d='m32 15 4 7-7-2Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.film-controls button,.film-controls select{min-height:34px;padding:2px 8px;border:1px solid #9362ac;border-radius:6px;background:linear-gradient(#301b43,#1a1026);color:#fbecff;font-size:clamp(.75rem,2.8vw,.95rem)}
+.film-controls :is(button,select):focus-visible{outline:2px solid var(--film-accent);outline-offset:2px}
+.film-viewport{isolation:isolate;position:relative;overflow:hidden;background:#100919;border:1px solid #9261b0;border-radius:6px;padding:10px 0;box-shadow:0 0 10px #9a54c83c,inset 0 0 9px #c06bfc55}
+.film-viewport::before,.film-viewport::after{content:'';position:absolute;z-index:1;inset-inline:0;height:7px;pointer-events:none;background:radial-gradient(ellipse 3px 2px at 7px 3px,#e5b6ff 82%,transparent 100%) 0 0/15px 7px repeat-x,linear-gradient(90deg,#341c4e,#6d377e 50%,#341c4e);box-shadow:0 0 7px #ba6deb5c}
+.film-viewport::before{top:0}
+.film-viewport::after{bottom:0}
+.film-viewport .film-thumb{border-inline:1px solid #9660b578}
 .film-track,.film-set{display:flex;width:max-content}
 .film-set{gap:4px;padding-inline-end:4px}
 .film-track{animation:article-film-loop var(--film-duration,36s) linear infinite;animation-play-state:paused}
@@ -1107,7 +1113,8 @@ function createFilm(key,label,articles){
   const pref=filmPrefs[key]??={speed:1,paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
   const film=el('section','article-film');film.setAttribute('aria-label',label+'のフィルム');
   const controls=el('div','film-controls');
-  controls.append(el('span','film-label','▥ '+label+'フィルム'));
+  const ribbon=el('span','film-label',label+'フィルム');
+  const devil=el('span','film-devil');devil.setAttribute('aria-hidden','true');ribbon.prepend(devil);controls.append(ribbon);
   const stop=el('button','film-stop'),speed=el('select','film-speed');
   stop.type='button';stop.setAttribute('aria-label',label+'フィルムを停止・再生');speed.setAttribute('aria-label',label+'フィルムの速度');
   ['低速','標準','高速'].forEach((name,i)=>{const o=el('option',null,name);o.value=i;speed.append(o);});
@@ -1147,7 +1154,7 @@ if(cardView){
   if(introFilm)grid.append(introFilm);
   const divider=el('div','article-divider','◆');divider.setAttribute('aria-hidden','true');grid.append(divider);
   const title=el('h3','entry-section-label participant-heading','参加者記事');title.id='participants';grid.append(title,participantGrid);
-  const participantFilm=showSlots?createFilm('participants','参加者',submissions.flat()):null;
+  const participantFilm=showSlots?createFilm('participants','参加者',participantPage.flat()):null;
   if(participantFilm)grid.append(participantFilm);
 }
 const addSlots=(parent,n,cls)=>{for(let i=0;i<n;i++){const blank=el('div','gallery-slot '+cls);blank.setAttribute('aria-hidden','true');parent.append(blank);}};
