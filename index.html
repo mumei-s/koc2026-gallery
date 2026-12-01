@@ -963,8 +963,8 @@ body:has(#works-list-panel[open]){overflow:hidden}
 .entry-section-label{grid-column:1/-1;margin:4px 0 0;font-size:clamp(.9rem,2.7vw,1.3rem);color:var(--accent)}
 #stepper button:disabled{opacity:.45;cursor:default}
 #grid .judge-article-group{gap:3px;padding:clamp(3px,.7vw,9px);align-content:start}
-#grid .judge-group-head{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px}
-#grid .judge-group-head .article-role{margin:0}
+#grid .judge-group-credit{padding:2px 0 0;min-width:0}
+#grid .judge-article-group > .paired-article:first-child{border-top:0}
 #grid .paired-article{min-width:0;padding:4px 0;border-top:1px solid var(--line)}
 #grid .paired-article .work-link{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:4px;align-items:center}
 #grid .paired-article .body{padding:0}
@@ -1105,7 +1105,7 @@ if(view==='list'&&i===0&&intro.length)grid.append(el('h3','entry-section-label',
 if(view==='list'&&i===intro.length&&submissions.length)grid.append(el('h3','entry-section-label','参加作品'));
 const isReference=references.has(articles[0]), grouped=Boolean(isReference&&articles[0].group), frameClass=view==='list'?'entry-row':'card';
 const group=grouped?el('section',frameClass+' judge-article-group'):null;
-if(group){const head=el('header','judge-group-head');head.append(el('strong','by',articles[0].author));group.setAttribute('aria-label',articles[0].role+'：'+articles[0].author);group.append(head);grid.append(group);}
+if(group){group.setAttribute('aria-label',articles[0].role+'：'+articles[0].author);grid.append(group);}
 for(const w of articles){
 const k=id(w),card=el('article',group?'paired-article':frameClass),url=safeNote(w.url);
 const link=el(url?'a':'div','work-link');if(url){link.href=url;link.setAttribute('aria-label',w.author+'：'+w.title+'（noteで読む）')}
@@ -1152,6 +1152,7 @@ b.onclick=()=>{toggle(set,k,key);draw([k,type]);};if(restore?.[0]===k&&restore[1
 if (window.kocJudgeMemo?.enabled) row.append(window.kocJudgeMemo.createButton(w));
 card.append(row);(group||grid).append(card);
 }
+if(group){const credit=el('div','judge-group-credit');credit.append(el('strong','by',articles[0].author));group.append(credit);}
 }
 if(restore)(focus||document.querySelector('[data-filter][aria-pressed="true"]')).focus({preventScroll:true});
 }
