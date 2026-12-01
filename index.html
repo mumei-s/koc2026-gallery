@@ -971,6 +971,11 @@ body:has(#works-list-panel[open]){overflow:hidden}
 #grid .paired-article h3{margin:0;font-size:clamp(11px,1.25vw,17px);line-height:1.24;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 #grid .paired-article .actions{margin-top:3px;padding-inline:0;padding-bottom:0}
 @media(max-width:500px){#grid.list .paired-article .work-link{grid-template-columns:minmax(0,1fr)}}
+#grid.carousel.intro-page .body{padding-block:3px}
+#grid.carousel.intro-page .paired-article .body{padding:0}
+#grid.carousel.intro-page .judge-article-group{gap:2px;padding-block:3px}
+#grid.carousel.intro-page .paired-article{padding-block:2px}
+#grid.carousel.intro-page .paired-article .actions{margin-top:2px}
 </style>
 <link rel="stylesheet" href="guide-panels.css?v=4">
 <link rel="stylesheet" href="judge-memo.css?v=3">
@@ -1007,11 +1012,11 @@ body:has(#works-list-panel[open]){overflow:hidden}
 <a class="judge-card" href="https://note.com/second__career" aria-label="Liliscend、個人賞発表予定 12/27"><div class="judge-art"><picture><source type="image/avif" srcset="thumbs/second__career-220.avif 220w, thumbs/second__career-360.avif 360w, thumbs/second__career-520.avif 520w, thumbs/second__career-700.avif 700w" sizes="(min-width: 1412px) 585px, 42vw"><img src="judges/second__career.webp" width="700" height="233" alt="" decoding="async"></picture></div><time class="judge-date" datetime="2026-12-27">12/27</time></a>
 <a class="judge-card" href="https://note.com/ss_yr" aria-label="無名S note、個人賞発表予定 12/28"><div class="judge-art"><picture><source type="image/avif" srcset="thumbs/ss_yr-220.avif 220w, thumbs/ss_yr-360.avif 360w, thumbs/ss_yr-520.avif 520w, thumbs/ss_yr-700.avif 700w" sizes="(min-width: 1412px) 585px, 42vw"><img src="judges/ss_yr.webp" width="700" height="240" alt="" decoding="async"></picture></div><time class="judge-date" datetime="2026-12-28">12/28</time></a></div></section></div>
 <section class="wrap works-section" aria-labelledby="works"><div class="works-head">
-<div class="works-heading"><h2 id="works">みんなのエピソード</h2><p id="sample-caption" hidden><span class="keep-term">主催の企画記事・審査員の記事です。</span><wbr><span class="keep-term">応募作品には</span><span class="keep-term">含みません。</span></p></div>
+<div class="works-heading"><h2 id="works">企画記事・審査員記事</h2></div>
 <div class="toolbar" hidden><label class="search"><span class="sr-only">作品名・作者名で探す</span><input type="search" id="search" placeholder="作品名・作者名で検索" autocomplete="off"></label><div class="modes" aria-label="表示形式"><button type="button" data-view="carousel" aria-pressed="true">カード</button><button type="button" data-view="list" aria-pressed="false" aria-haspopup="dialog" aria-controls="works-list-panel">一覧</button></div><div class="modes filters" role="group" aria-label="作品の絞り込みと審査モード"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="unread" aria-pressed="false">未読</button><button type="button" data-filter="read" aria-pressed="false">既読</button><button type="button" data-filter="favorites" aria-pressed="false">☆ お気に入り</button><button type="button" id="judging-mode" role="switch" aria-checked="false" hidden>審査モード</button><button type="button" data-filter="candidates" aria-pressed="false" hidden disabled>審査候補</button></div></div>
 <p id="status" class="sr-only" role="status" hidden></p></div>
 <div id="grid" class="grid carousel" aria-label="作品"></div><p id="empty" class="empty" hidden></p><div class="stepper" id="stepper" hidden><button type="button" id="prev" aria-label="前の作品へ">‹</button><span id="position" aria-live="polite"></span><button type="button" id="next" aria-label="次の作品へ">›</button></div><dialog id="works-list-panel" aria-labelledby="works-list-title">
-<div class="works-list-top"><h2 id="works-list-title">みんなの<wbr><b class="keep-term">エピソード</b><span>一覧</span><span id="list-sample" hidden>企画・審査員記事</span></h2><button type="button" class="works-list-close" autofocus>閉じる ×</button></div>
+<div class="works-list-top"><h2 id="works-list-title">記事一覧</h2><button type="button" class="works-list-close" autofocus>閉じる ×</button></div>
 <div class="works-list-tools"></div><div class="works-list-scroll" aria-label="作品一覧" tabindex="0"></div>
 </dialog><noscript><p>作品の表示にはJavaScriptを有効にしてください。</p></noscript></section>
 
@@ -1085,7 +1090,9 @@ index=Math.min(Math.max(index,0),pageCount-1);
 if(!pages[index].slots.length&&submissions.length)index=references.size?1:0;
 const page=pages[index], visible=view==='carousel'?page.slots:[...intro,...submissions];
 grid.className='grid '+view;grid.replaceChildren();
-$('#sample-caption').hidden=view!=='carousel'||page.label!=='主催・審査員'||!visible.length;
+const introPage=page.label==='主催・審査員';
+$('#works').textContent=introPage?'企画記事・審査員記事':'参加作品';
+grid.classList.toggle('intro-page',view==='carousel'&&introPage);
 $('#status').textContent=intro.flat().length+'件の企画・審査員記事、'+submissions.flat().length+'件の参加作品';
 $('#stepper').hidden = view !== 'carousel' || pageCount<=1;
 $('#position').textContent=(index+1)+' / '+pageCount+' ｜ '+page.label;
@@ -1094,11 +1101,11 @@ $('#next').disabled=index>=pageCount-1;
 $('#empty').hidden=visible.length>0;$('#empty').textContent=works.length?'条件に合う作品がありません。':'公開を確認した応募作品から、順次ここに並びます。';
 let focus=null;
 for(const [i,articles] of visible.entries()){
-if(view==='list'&&i===0&&intro.length)grid.append(el('h3','entry-section-label','主催・審査員'));
+if(view==='list'&&i===0&&intro.length)grid.append(el('h3','entry-section-label','企画記事・審査員記事'));
 if(view==='list'&&i===intro.length&&submissions.length)grid.append(el('h3','entry-section-label','参加作品'));
 const isReference=references.has(articles[0]), grouped=Boolean(isReference&&articles[0].group), frameClass=view==='list'?'entry-row':'card';
 const group=grouped?el('section',frameClass+' judge-article-group'):null;
-if(group){const head=el('header','judge-group-head');head.append(el('span','article-role',articles[0].role),el('strong','by',articles[0].author));group.setAttribute('aria-label',articles[0].role+'：'+articles[0].author);group.append(head);grid.append(group);}
+if(group){const head=el('header','judge-group-head');head.append(el('strong','by',articles[0].author));group.setAttribute('aria-label',articles[0].role+'：'+articles[0].author);group.append(head);grid.append(group);}
 for(const w of articles){
 const k=id(w),card=el('article',group?'paired-article':frameClass),url=safeNote(w.url);
 const link=el(url?'a':'div','work-link');if(url){link.href=url;link.setAttribute('aria-label',w.author+'：'+w.title+'（noteで読む）')}
@@ -1136,7 +1143,7 @@ const link=el(url?'a':'div','work-link');if(url){link.href=url;link.setAttribute
   image.src = sample || (cover ? cover + '?fit=bounds&format=webp&quality=80&width=' + widths[widths.length-1] : fallback);
   link.append(picture);
 }
-const body=el('div','body');if(!group){if(isReference)body.append(el('p','article-role',w.role||'企画記事'));body.append(el('p','by',w.author));}body.append(el('h3',null,w.title));link.append(body);card.append(link);
+const body=el('div','body');if(!group)body.append(el('p','by',w.author));body.append(el('h3',null,w.title));link.append(body);card.append(link);
 const row=el('div','actions'),read=el('button','read-mark',seen.has(k)?(view==='list'?'✓ 済':'見たよ ✓'):'見たよ'),fav=el('button','star',favorites.has(k)?'★':'☆');
 for(const [b,type,set,key,label] of [[read,'read',seen,store,'見たよ'],[fav,'favorite',favorites,favoriteStore,'お気に入り切替']]){
 b.type='button';b.setAttribute('aria-pressed',String(set.has(k)));b.setAttribute('aria-label',label+'：'+w.title);
@@ -1145,13 +1152,6 @@ b.onclick=()=>{toggle(set,k,key);draw([k,type]);};if(restore?.[0]===k&&restore[1
 if (window.kocJudgeMemo?.enabled) row.append(window.kocJudgeMemo.createButton(w));
 card.append(row);(group||grid).append(card);
 }
-}
-if (view === 'carousel' && page.label==='主催・審査員' && visible.length && filter === 'all' && keys.length === 0) {
-  for (let slot = visible.length; slot < carouselCapacity; slot++) {
-    const blank = el('div', 'empty-slot');
-    blank.setAttribute('aria-hidden', 'true');
-    grid.append(blank);
-  }
 }
 if(restore)(focus||document.querySelector('[data-filter][aria-pressed="true"]')).focus({preventScroll:true});
 }
@@ -1165,7 +1165,7 @@ grid.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&view==='caro
 grid.addEventListener('pointercancel',()=>{swipe=null});
 grid.addEventListener('pointerup',e=>{if(!swipe||swipe.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.2&&pageCount>1){lastSwipe=performance.now();slide(dx<0?1:-1)}});
 grid.addEventListener('click',e=>{if(lastSwipe&&performance.now()-lastSwipe<300){e.preventDefault();e.stopPropagation()}},true);
-$('#list-sample').hidden=true;$('.toolbar').hidden=$('#status').hidden=works.length===0;
+$('.toolbar').hidden=$('#status').hidden=works.length===0;
 const zoom=$('#art-zoom'), zoomImage=zoom.querySelector('img');
 let zoomTrigger;
 for(const button of document.querySelectorAll('[data-art]')){
