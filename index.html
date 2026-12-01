@@ -1014,6 +1014,21 @@ body:has(#works-list-panel[open]){overflow:hidden}
 .article-film .film-viewport{border-color:var(--film-edge);background:#100e13;box-shadow:0 0 9px var(--film-halo),inset 0 0 7px var(--film-halo)}
 .article-film .film-viewport::before,.article-film .film-viewport::after{background:radial-gradient(ellipse 3px 2px at 7px 3px,var(--film-hole) 82%,transparent 100%) 0 0/15px 7px repeat-x,linear-gradient(90deg,var(--film-base),var(--film-metal) 50%,var(--film-base));box-shadow:0 0 7px var(--film-halo)}
 .article-film .film-thumb{border-inline-color:var(--film-edge);background:var(--film-base)}
+/* Compact little-devil gallery ornaments; existing film colours and speeds are retained. */
+#grid .film-controls{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;gap:clamp(3px,1vw,6px);align-items:center}
+#grid .film-label{min-width:0;white-space:nowrap;gap:4px;font-size:clamp(11px,3.15vw,18px);margin:0}
+#grid .film-devil{width:clamp(15px,5vw,29px);height:clamp(13px,4vw,24px)}
+#grid .film-controls :is(button,select){min-width:0;padding-inline:clamp(4px,1.5vw,9px);white-space:nowrap}
+#grid .article-film .film-viewport{padding-block:11px}
+#grid .article-film .film-viewport::before,#grid .article-film .film-viewport::after{height:9px;background:var(--film-hole);mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2028%2010%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M7%201c0%203%202%204%207%204s7-1%207-4c3%202%203%205%201%206-4%202-12%202-16%200C4%206%204%203%207%201Z%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M26%203l2%202-2%202-2-2Z%22%2F%3E%3C%2Fsvg%3E") left center/25px 9px repeat-x}
+#grid .article-film .film-viewport::after{transform:scaleY(-1)}
+#grid .article-divider{gap:5px;color:#e4a2aa;margin-top:clamp(7px,1.2vw,15px)}
+#grid .article-divider::before,#grid .article-divider::after{height:3px;background:linear-gradient(90deg,transparent,#b86875),repeating-linear-gradient(90deg,transparent 0 10px,#a3788280 10px 12px)}
+#grid .divider-charm{width:25px;height:20px;flex:none;display:block;background:linear-gradient(135deg,#fbe1d9,#db8293);mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2030%22%3E%3Cpath%20d%3D%22M7%202%203%2013c-1%207%208%2012%2015%2016%207-4%2016-9%2015-16L29%202l-3%208c-3-2-6%200-8%203-2-3-5-5-8-3Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#grid.carousel h3.participant-heading{justify-content:center;text-align:center;gap:clamp(3px,2vw,28px)}
+#grid.carousel h3.participant-heading::before,#grid.carousel h3.participant-heading::after{content:'';flex:0 1 clamp(37px,14vw,110px);min-width:17px;height:clamp(24px,5vw,54px);background:linear-gradient(145deg,#aaa2ad,#f3bdc0 54%,#a55262);mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2088%2044%22%3E%3Cpath%20d%3D%22M84%2023C74%2024%2062%2019%2053%2010%2038-2%2019%200%201%208c12%204%2021%209%2023%2019%207-4%2015-3%2019%207%2010-3%2017-2%2024%204%202-8%208-11%2017-15Z%20M78%2031c-8%201-12%204-15%209%2010-1%2016-4%2019-8l-4-1Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#grid.carousel h3.participant-heading::after{transform:scaleX(-1)}
+#grid .judge-group-credit{padding:2px 0}
 </style>
 <link rel="stylesheet" href="guide-panels.css?v=4">
 <link rel="stylesheet" href="judge-memo.css?v=3">
@@ -1160,7 +1175,7 @@ if(cardView){
   if(intro.length||showSlots)grid.append(introGrid);
   const introFilm=showSlots?createFilm('intro','企画・審査員',intro.flat()):null;
   if(introFilm)grid.append(introFilm);
-  const divider=el('div','article-divider','◆');divider.setAttribute('aria-hidden','true');grid.append(divider);
+  const divider=el('div','article-divider');divider.setAttribute('aria-hidden','true');divider.append(el('span','divider-charm'));grid.append(divider);
   const title=el('h3','entry-section-label participant-heading','参加者記事');title.id='participants';grid.append(title,participantGrid);
   const participantFilm=showSlots?createFilm('participants','参加者',participantPage.flat()):null;
   if(participantFilm)grid.append(participantFilm);
@@ -1226,9 +1241,9 @@ b.type='button';b.setAttribute('aria-pressed',String(set.has(k)));b.setAttribute
 b.onclick=()=>{toggle(set,k,key);draw([k,type]);};if(restore?.[0]===k&&restore[1]===type)focus=b;row.append(b);
 }
 if (window.kocJudgeMemo?.enabled) row.append(window.kocJudgeMemo.createButton(w));
+if(group&&w===articles[articles.length-1]){const credit=el('div','judge-group-credit');credit.append(el('strong','by',articles[0].author));card.append(credit);}
 if(row.childElementCount)card.append(row);(group||parent).append(card);
 }
-if(group){const credit=el('div','judge-group-credit');credit.append(el('strong','by',articles[0].author));group.append(credit);}
 }
 if(showSlots){
   addSlots(introGrid,Math.max(0,6-intro.length),'judge-open-slot');
