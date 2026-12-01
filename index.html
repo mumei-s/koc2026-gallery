@@ -1006,6 +1006,14 @@ body:has(#works-list-panel[open]){overflow:hidden}
 .film-ready:not(.film-paused):not(.film-offscreen) .film-track{animation-play-state:running}
 .film-thumb{display:block;flex:none;width:clamp(94px,14vw,160px);height:auto;aspect-ratio:1.91;object-fit:contain;background:#23152e}
 @keyframes article-film-loop{to{transform:translateX(-50%)}}
+#grid .article-film{color:#f6f3f6;--film-accent:#ded4eb;--film-edge:#79747f;--film-hole:#d8d3de;--film-metal:#414047;--film-base:#151419;--film-halo:#a69daf32;--film-text:#f5eff8;--film-mid:#aaa2b3}
+#grid .article-film.film-participants{--film-accent:#ff9b9e;--film-edge:#985853;--film-hole:#efb2a5;--film-metal:#5c222b;--film-base:#1d0e13;--film-halo:#dc4b5940;--film-text:#fff0ec;--film-mid:#bb5458}
+.article-film .film-label{color:var(--film-text);text-shadow:0 0 8px var(--film-halo)}
+.article-film .film-devil{background:linear-gradient(145deg,var(--film-hole),var(--film-mid) 66%,var(--film-accent))}
+.article-film .film-controls :is(button,select){border-color:var(--film-edge);background:linear-gradient(var(--film-metal),var(--film-base));color:var(--film-text)}
+.article-film .film-viewport{border-color:var(--film-edge);background:#100e13;box-shadow:0 0 9px var(--film-halo),inset 0 0 7px var(--film-halo)}
+.article-film .film-viewport::before,.article-film .film-viewport::after{background:radial-gradient(ellipse 3px 2px at 7px 3px,var(--film-hole) 82%,transparent 100%) 0 0/15px 7px repeat-x,linear-gradient(90deg,var(--film-base),var(--film-metal) 50%,var(--film-base));box-shadow:0 0 7px var(--film-halo)}
+.article-film .film-thumb{border-inline-color:var(--film-edge);background:var(--film-base)}
 </style>
 <link rel="stylesheet" href="guide-panels.css?v=4">
 <link rel="stylesheet" href="judge-memo.css?v=3">
@@ -1111,7 +1119,7 @@ function createFilm(key,label,articles){
   const thumbs=[...new Set(articles.map(w=>coverBase(w.cover)).filter(Boolean))];
   if(!thumbs.length)return null;
   const pref=filmPrefs[key]??={speed:1,paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
-  const film=el('section','article-film');film.setAttribute('aria-label',label+'のフィルム');
+  const film=el('section','article-film film-'+key);film.setAttribute('aria-label',label+'のフィルム');
   const controls=el('div','film-controls');
   const ribbon=el('span','film-label',label+'フィルム');
   const devil=el('span','film-devil');devil.setAttribute('aria-hidden','true');ribbon.prepend(devil);controls.append(ribbon);
