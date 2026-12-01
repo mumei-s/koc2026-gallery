@@ -976,6 +976,19 @@ body:has(#works-list-panel[open]){overflow:hidden}
 #grid.carousel.intro-page .judge-article-group{gap:2px;padding-block:3px}
 #grid.carousel.intro-page .paired-article{padding-block:2px}
 #grid.carousel.intro-page .paired-article .actions{margin-top:2px}
+#grid.carousel .fixed-intro-grid,#grid.carousel .participant-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:4px;min-width:0}
+#grid.carousel .gallery-slot{min-width:0;min-height:clamp(70px,13vw,155px);border:1px solid #72558880;border-radius:7px;background:#21152e55}
+#grid.carousel .fixed-intro-grid .body{padding-block:3px}
+#grid.carousel .fixed-intro-grid .work-link{flex:none}
+#grid.carousel .fixed-intro-grid .judge-article-group{gap:2px;padding-block:3px}
+#grid.carousel .fixed-intro-grid .paired-article{padding-block:2px}
+#grid.carousel .fixed-intro-grid .paired-article .body{padding:0}
+#grid.carousel .fixed-intro-grid .paired-article .work-link{grid-template-columns:minmax(0,min(42%,100px)) minmax(0,1fr)}
+#grid.carousel .fixed-intro-grid .paired-article .actions{margin-top:2px}
+#grid.carousel .article-divider{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:clamp(7px,1.1vw,14px) 0 0;color:var(--accent);font-size:clamp(12px,1.6vw,20px);line-height:1}
+.article-divider::before,.article-divider::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,transparent,#c18de6)}
+.article-divider::after{transform:scaleX(-1)}
+#grid .participant-heading{font-size:clamp(21px,3.5vw,42px);line-height:1.15;color:var(--ink);font-family:var(--mako-heading);margin:1px 0 3px}
 </style>
 <link rel="stylesheet" href="guide-panels.css?v=4">
 <link rel="stylesheet" href="judge-memo.css?v=3">
@@ -1081,31 +1094,35 @@ return (filter==='all'||(filter==='read'&&seen.has(k))||(filter==='unread'&&!see
 });
 const groupSlots=items=>{const grouped=new Map();for(const w of items){const key=references.has(w)&&w.group?'group:'+w.group:id(w);if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(w);}return [...grouped.values()];};
 const intro=groupSlots(pool.filter(w=>references.has(w))), submissions=groupSlots(pool.filter(w=>!references.has(w)));
-const pages=[];
-if(references.size)pages.push({label:'主催・審査員',slots:intro});
-for(let i=0;i<submissions.length;i+=carouselCapacity)pages.push({label:'参加作品',slots:submissions.slice(i,i+carouselCapacity)});
-if(!pages.length)pages.push({label:'参加作品',slots:[]});
-pageCount=pages.length;
+pageCount=Math.max(1,Math.ceil(submissions.length/carouselCapacity));
 index=Math.min(Math.max(index,0),pageCount-1);
-if(!pages[index].slots.length&&submissions.length)index=references.size?1:0;
-const page=pages[index], visible=view==='carousel'?page.slots:[...intro,...submissions];
+const participantPage=submissions.slice(index*carouselCapacity,(index+1)*carouselCapacity);
+const visible=view==='carousel'?[...intro,...participantPage]:[...intro,...submissions];
 grid.className='grid '+view;grid.replaceChildren();
-const introPage=page.label==='主催・審査員';
-$('#works').textContent=introPage?'企画記事・審査員記事':'参加作品';
-grid.classList.toggle('intro-page',view==='carousel'&&introPage);
-$('#status').textContent=intro.flat().length+'件の企画・審査員記事、'+submissions.flat().length+'件の参加作品';
-$('#stepper').hidden = view !== 'carousel' || pageCount<=1;
-$('#position').textContent=(index+1)+' / '+pageCount+' ｜ '+page.label;
+const cardView=view==='carousel', showSlots=cardView&&filter==='all'&&keys.length===0;
+const introGrid=cardView?el('div','fixed-intro-grid'):grid;
+const participantGrid=cardView?el('div','participant-grid'):grid;
+if(cardView){
+  if(intro.length||showSlots)grid.append(introGrid);
+  const divider=el('div','article-divider','◆');divider.setAttribute('aria-hidden','true');grid.append(divider);
+  const title=el('h3','entry-section-label participant-heading','参加者記事');title.id='participants';grid.append(title,participantGrid);
+}
+const addSlots=(parent,n,cls)=>{for(let i=0;i<n;i++){const blank=el('div','gallery-slot '+cls);blank.setAttribute('aria-hidden','true');parent.append(blank);}};
+$('#works').textContent='企画記事・審査員記事';
+$('#status').textContent=intro.flat().length+'件の企画・審査員記事、'+submissions.flat().length+'件の参加者記事';
+$('#stepper').hidden = !cardView || pageCount<=1;
+$('#position').textContent=(index+1)+' / '+pageCount+' ｜ 参加者記事';
 $('#prev').disabled=index===0;
 $('#next').disabled=index>=pageCount-1;
-$('#empty').hidden=visible.length>0;$('#empty').textContent=works.length?'条件に合う作品がありません。':'公開を確認した応募作品から、順次ここに並びます。';
+$('#empty').hidden=visible.length>0||showSlots;$('#empty').textContent=works.length?'条件に合う記事がありません。':'公開された参加者記事を順次掲載します。';
 let focus=null;
 for(const [i,articles] of visible.entries()){
 if(view==='list'&&i===0&&intro.length)grid.append(el('h3','entry-section-label','企画記事・審査員記事'));
-if(view==='list'&&i===intro.length&&submissions.length)grid.append(el('h3','entry-section-label','参加作品'));
+if(view==='list'&&i===intro.length&&submissions.length)grid.append(el('h3','entry-section-label','参加者記事'));
 const isReference=references.has(articles[0]), grouped=Boolean(isReference&&articles[0].group), frameClass=view==='list'?'entry-row':'card';
+const parent=isReference?introGrid:participantGrid;
 const group=grouped?el('section',frameClass+' judge-article-group'):null;
-if(group){group.setAttribute('aria-label',articles[0].role+'：'+articles[0].author);grid.append(group);}
+if(group){group.setAttribute('aria-label',articles[0].role+'：'+articles[0].author);parent.append(group);}
 for(const w of articles){
 const k=id(w),card=el('article',group?'paired-article':frameClass),url=safeNote(w.url);
 const link=el(url?'a':'div','work-link');if(url){link.href=url;link.setAttribute('aria-label',w.author+'：'+w.title+'（noteで読む）')}
@@ -1145,24 +1162,29 @@ const link=el(url?'a':'div','work-link');if(url){link.href=url;link.setAttribute
 }
 const body=el('div','body');if(!group)body.append(el('p','by',w.author));body.append(el('h3',null,w.title));link.append(body);card.append(link);
 const row=el('div','actions'),read=el('button','read-mark',seen.has(k)?(view==='list'?'✓ 済':'見たよ ✓'):'見たよ'),fav=el('button','star',favorites.has(k)?'★':'☆');
-for(const [b,type,set,key,label] of [[read,'read',seen,store,'見たよ'],[fav,'favorite',favorites,favoriteStore,'お気に入り切替']]){
+const omitPublicActions=w.id==='n33d97f4b1b04';
+for(const [b,type,set,key,label] of omitPublicActions?[]:[[read,'read',seen,store,'見たよ'],[fav,'favorite',favorites,favoriteStore,'お気に入り切替']]){
 b.type='button';b.setAttribute('aria-pressed',String(set.has(k)));b.setAttribute('aria-label',label+'：'+w.title);
 b.onclick=()=>{toggle(set,k,key);draw([k,type]);};if(restore?.[0]===k&&restore[1]===type)focus=b;row.append(b);
 }
 if (window.kocJudgeMemo?.enabled) row.append(window.kocJudgeMemo.createButton(w));
-card.append(row);(group||grid).append(card);
+if(row.childElementCount)card.append(row);(group||parent).append(card);
 }
 if(group){const credit=el('div','judge-group-credit');credit.append(el('strong','by',articles[0].author));group.append(credit);}
+}
+if(showSlots){
+  addSlots(introGrid,Math.max(0,6-intro.length),'judge-open-slot');
+  addSlots(participantGrid,Math.max(0,carouselCapacity-participantPage.length),'participant-open-slot');
 }
 if(restore)(focus||document.querySelector('[data-filter][aria-pressed="true"]')).focus({preventScroll:true});
 }
 function slide(step){
 if (view !== 'carousel' || index+step<0 || index+step>=pageCount) return;
 index+=step;draw();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&grid.animate){shiftAnimation?.cancel();shiftAnimation=grid.animate([{transform:'translateX('+(step*6)+'%)',opacity:.6},{transform:'translateX(0)',opacity:1}],{duration:210,easing:'ease-out'});}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&grid.querySelector('.participant-grid')?.animate){shiftAnimation?.cancel();shiftAnimation=grid.querySelector('.participant-grid').animate([{transform:'translateX('+(step*6)+'%)',opacity:.6},{transform:'translateX(0)',opacity:1}],{duration:210,easing:'ease-out'});}
 }
 let swipe=null,lastSwipe=0;
-grid.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&view==='carousel'&&pageCount>1&&!e.target.closest('button'))swipe={x:e.clientX,y:e.clientY,id:e.pointerId}});
+grid.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&view==='carousel'&&pageCount>1&&e.target.closest('.participant-grid')&&!e.target.closest('button'))swipe={x:e.clientX,y:e.clientY,id:e.pointerId}});
 grid.addEventListener('pointercancel',()=>{swipe=null});
 grid.addEventListener('pointerup',e=>{if(!swipe||swipe.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.2&&pageCount>1){lastSwipe=performance.now();slide(dx<0?1:-1)}});
 grid.addEventListener('click',e=>{if(lastSwipe&&performance.now()-lastSwipe<300){e.preventDefault();e.stopPropagation()}},true);
