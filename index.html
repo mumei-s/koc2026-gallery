@@ -1091,6 +1091,7 @@ body{background-color:#121017;background-image:radial-gradient(ellipse at 88% 2%
 .works-heading-part{white-space:nowrap}
 #grid .entry-section-label{overflow-wrap:normal;word-break:keep-all}
 #grid.carousel h3.participant-heading .works-heading-part{flex:0 0 auto}
+#grid .participant-page-count{flex:0 0 auto;padding:.18em .45em;border:1px solid #d278a4;border-radius:999px;color:#ffe7f1;background:#412436;font:800 clamp(13px,3.8vw,18px)/1.2 system-ui,sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums}
 #grid.carousel h3.participant-heading::before,#grid.carousel h3.participant-heading::after{min-width:0}
 #grid.carousel .fixed-intro-grid{grid-auto-rows:auto;align-items:start}
 #grid.carousel .fixed-intro-grid .body{gap:2px;padding-block:3px}
@@ -1310,7 +1311,7 @@ if(cardView){
   const introFilm=showSlots?createFilm('intro','企画・審査員',intro.flat()):null;
   if(introFilm)grid.append(introFilm);
   const divider=el('div','article-divider');divider.setAttribute('aria-hidden','true');grid.append(divider);
-  const title=el('h3','entry-section-label participant-heading');title.append(el('span','works-heading-part','参加者記事'));title.id='participants';grid.append(title,participantGrid);
+  const title=el('h3','entry-section-label participant-heading');title.append(el('span','works-heading-part','参加者記事'));title.id='participants';if(pageCount>1){const counter=el('span','participant-page-count',`${index+1}/${pageCount}`);counter.setAttribute('aria-label',`全${pageCount}ページ中、${index+1}ページ目`);title.append(counter);}grid.append(title,participantGrid);
   const participantFilm=showSlots?createFilm('participants','参加者',participantPage.flat()):null;
   if(participantFilm)grid.append(participantFilm);
 }
@@ -1325,7 +1326,7 @@ let focus=null;
 for(const [i,articles] of visible.entries()){
 if(view==='list'&&i===0&&intro.length)grid.append(el('h3','entry-section-label','企画記事・審査員記事'));
 if(view==='list'&&i===intro.length&&submissions.length)grid.append(el('h3','entry-section-label','参加者記事'));
-const isReference=references.has(articles[0]), grouped=Boolean(isReference&&articles[0].group), frameClass=view==='list'?'entry-row':'card';
+const isReference=references.has(articles[0]), grouped=Boolean(isReference&&articles.length>1&&articles[0].group), frameClass=view==='list'?'entry-row':'card';
 const parent=isReference?introGrid:participantGrid;
 const group=grouped?el('section',frameClass+' judge-article-group'):null;
 if(group){group.setAttribute('aria-label',articles[0].role+'：'+articles[0].author);parent.append(group);}
