@@ -1478,25 +1478,23 @@ document.addEventListener('koc-candidates-changed', () => { if (filter === 'cand
 $('#prev').onclick=()=>slide(-1);$('#next').onclick=()=>slide(1);draw();
 
 const refreshButton=$('#works-refresh'),refreshStatus=$('#works-refresh-status');
-let refreshTimer,revision=JSON.stringify(config);
 refreshButton.hidden=false;
-refreshButton.addEventListener('click',async()=>{
- if(refreshButton.getAttribute('aria-busy')==='true')return;
- clearTimeout(refreshTimer);
- refreshButton.setAttribute('aria-busy','true');refreshStatus.textContent='確認中…';
- const controller=new AbortController(),deadline=setTimeout(()=>controller.abort(),10000);
- try{
-  const url=new URL(location.pathname,location.origin);url.searchParams.set('refresh',Date.now().toString(36));
-  const response=await fetch(url,{cache:'no-store',signal:controller.signal});
-  if(!response.ok)throw new Error('Refresh failed');
-  const data=JSON.parse(new DOMParser().parseFromString(await response.text(),'text/html').querySelector('#exhibit-data')?.textContent||'null');
-  const valid=items=>Array.isArray(items)&&items.every(w=>w&&typeof w.id==='string'&&typeof w.author==='string'&&typeof w.title==='string'&&safeNote(w.url));
-  if(!data||!valid(data.works)||(data.preview&&!valid(data.samples)))throw new Error('Invalid exhibit data');
-  const next=JSON.stringify(data);
-  if(next!==revision){assignWorks(data);toolbar.hidden=status.hidden=works.length===0;draw();revision=next;refreshStatus.textContent='記事を更新しました';}
-  else refreshStatus.textContent='ガイドに新しい掲載はありません';
- }catch{refreshStatus.textContent='更新できませんでした。もう一度お試しください';}
- finally{clearTimeout(deadline);refreshButton.removeAttribute('aria-busy');refreshTimer=setTimeout(()=>{refreshStatus.textContent='';},3300);}
+const currentPage=new URL(location.href);
+if(currentPage.searchParams.has('refresh')){
+  currentPage.searchParams.delete('refresh');
+  try{history.replaceState(history.state,'',currentPage);}catch{}
+  refreshStatus.textContent='ページを再読み込みしました';
+  setTimeout(()=>{refreshStatus.textContent='';},3300);
+}
+refreshButton.addEventListener('click',()=>{
+  if(refreshButton.disabled)return;
+  refreshButton.disabled=true;
+  refreshButton.setAttribute('aria-busy','true');
+  refreshStatus.textContent='ページを更新中…';
+  const fresh=new URL(location.href);
+  fresh.searchParams.set('refresh',Date.now().toString(36));
+  fresh.hash='works';
+  location.replace(fresh.toString());
 });
 })();
 </script></body></html>
