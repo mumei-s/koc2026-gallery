@@ -989,6 +989,8 @@ body:has(#works-list-panel[open]){overflow:hidden}
 .article-divider::before,.article-divider::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,transparent,#c18de6)}
 .article-divider::after{transform:scaleX(-1)}
 #grid.carousel h3.participant-heading{grid-column:1/-1;justify-self:stretch;display:flex;align-items:center;min-height:clamp(51px,7vw,75px);padding:clamp(5px,1vw,10px) clamp(5px,1.15vw,16px);font-size:clamp(30px,7.9vw,52px);font-weight:850;line-height:1.08;letter-spacing:.16em;white-space:nowrap;color:var(--ink);font-family:var(--mako-heading);margin:1px 0 3px}
+#grid .participant-judge-controls{grid-column:1/-1;justify-content:flex-end;margin:0;min-width:0}
+#grid .participant-judge-controls button{min-height:44px;max-width:100%}
 #grid .article-film{grid-column:1/-1;min-width:0;margin:5px 0;color:#f9e6ff;--film-glow:#c57cff;--film-accent:#f191d7}
 .film-controls{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:0 0 4px}
 .film-label{display:inline-flex;align-items:center;gap:6px;font-family:var(--mako-heading);font-weight:800;color:#f1d5ff;text-shadow:0 0 10px #c56cf296;font-size:clamp(.8rem,3vw,1.13rem);margin-inline-end:auto}
@@ -1144,7 +1146,7 @@ body{background-color:#121017;background-image:radial-gradient(ellipse at 88% 2%
 <a class="judge-card" href="https://note.com/ss_yr" aria-label="無名S note、個人賞発表予定 12/28"><div class="judge-art"><picture><source type="image/avif" srcset="thumbs/ss_yr-220.avif 220w, thumbs/ss_yr-360.avif 360w, thumbs/ss_yr-520.avif 520w, thumbs/ss_yr-700.avif 700w" sizes="(min-width: 1412px) 585px, 42vw"><img src="judges/ss_yr.webp" width="700" height="240" alt="" decoding="async"></picture></div><time class="judge-date" datetime="2026-12-28">12/28</time></a></div></section></div>
 <section class="wrap works-section" aria-labelledby="works"><div class="works-head">
 <div class="works-heading"><h2 id="works"><span class="works-heading-part">企画記事・</span><wbr><span class="works-heading-part">審査員記事</span></h2><div class="works-refresh-wrap"><button id="works-refresh" type="button" hidden aria-label="企画・審査員記事と参加者記事を更新"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 8a7.5 7.5 0 0 1 12.3-2l2.2 2.5M4 15.5 6.2 18a7.5 7.5 0 0 0 12.3-2"/></svg><span>更新</span></button></div></div>
-<div class="toolbar" hidden><label class="search"><span class="sr-only">作品名・作者名で探す</span><input type="search" id="search" placeholder="作品名・作者名で検索" autocomplete="off"></label><div class="modes" aria-label="表示形式"><button type="button" data-view="carousel" aria-pressed="true">カード</button><button type="button" data-view="list" aria-pressed="false" aria-haspopup="dialog" aria-controls="works-list-panel">一覧</button></div><div class="modes filters" role="group" aria-label="作品の絞り込みと審査モード"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="unread" aria-pressed="false">未読</button><button type="button" data-filter="read" aria-pressed="false">既読</button><button type="button" data-filter="favorites" aria-pressed="false">☆ お気に入り</button><button type="button" id="judging-mode" role="switch" aria-checked="false" hidden>審査モード</button><button type="button" data-filter="candidates" aria-pressed="false" hidden disabled>審査候補</button></div></div>
+<div class="toolbar" hidden><label class="search"><span class="sr-only">作品名・作者名で探す</span><input type="search" id="search" placeholder="作品名・作者名で検索" autocomplete="off"></label><div class="modes" aria-label="表示形式"><button type="button" data-view="carousel" aria-pressed="true">カード</button><button type="button" data-view="list" aria-pressed="false" aria-haspopup="dialog" aria-controls="works-list-panel">一覧</button></div><div class="modes filters" role="group" aria-label="作品の絞り込み"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="unread" aria-pressed="false">未読</button><button type="button" data-filter="read" aria-pressed="false">既読</button><button type="button" data-filter="favorites" aria-pressed="false">☆ お気に入り</button><button type="button" id="judging-mode" role="switch" aria-checked="false" hidden>審査モード</button><button type="button" data-filter="candidates" aria-pressed="false" hidden disabled>審査候補</button></div></div>
 <p id="status" class="sr-only" role="status" hidden></p></div>
 <div id="works-refresh-status" role="status" aria-live="polite" aria-atomic="true"></div><div id="grid" class="grid carousel" aria-label="作品"></div><p id="empty" class="empty" hidden></p><div class="stepper" id="stepper" hidden><button type="button" id="prev" aria-label="前の作品へ">‹</button><span id="position" aria-live="polite"></span><button type="button" id="next" aria-label="次の作品へ">›</button></div><dialog id="works-list-panel" aria-labelledby="works-list-title">
 <div class="works-list-top"><h2 id="works-list-title">記事一覧</h2><button type="button" class="works-list-close" autofocus>閉じる ×</button></div>
@@ -1304,6 +1306,7 @@ pageCount=Math.max(1,Math.ceil(submissions.length/carouselCapacity));
 index=Math.min(Math.max(index,0),pageCount-1);
 const participantPage=submissions.slice(index*carouselCapacity,(index+1)*carouselCapacity);
 const visible=view==='carousel'?[...intro,...participantPage]:[...intro,...submissions];
+const restoreJudgeFocus=document.activeElement===modeSwitch;
 filmObserver?.disconnect();grid.className='grid '+view;grid.replaceChildren();
 const cardView=view==='carousel', showSlots=cardView&&filter==='all'&&keys.length===0;
 const introGrid=cardView?el('div','fixed-intro-grid'):grid;
@@ -1314,8 +1317,12 @@ if(cardView){
   if(introFilm)grid.append(introFilm);
   const divider=el('div','article-divider');divider.setAttribute('aria-hidden','true');grid.append(divider);
   const title=el('h3','entry-section-label participant-heading');title.append(el('span','works-heading-part','参加者記事'));title.id='participants';if(pageCount>1){const counter=el('span','participant-page-count',`${index+1}/${pageCount}`);counter.setAttribute('aria-label',`全${pageCount}ページ中、${index+1}ページ目`);title.append(counter);}grid.append(title,participantGrid);
+  if(!modeSwitch.hidden)grid.append(participantJudgeControls);
   const participantFilm=showSlots?createFilm('participants','参加者',participantPage.flat()):null;
   if(participantFilm)grid.append(participantFilm);
+  if(!modeSwitch.hidden)participantJudgeControls.append(modeSwitch);
+}else if(!modeSwitch.hidden){
+  candidateFilter.before(modeSwitch);
 }
 const addSlots=(parent,n,cls)=>{for(let i=0;i<n;i++){const blank=el('div','gallery-slot '+cls);blank.setAttribute('aria-hidden','true');parent.append(blank);}};
 $('#status').textContent=intro.flat().length+'件の企画・審査員記事、'+submissions.flat().length+'件の参加者記事';
@@ -1385,7 +1392,8 @@ if(showSlots){
   addSlots(introGrid,Math.max(0,6-intro.length),'judge-open-slot');
   addSlots(participantGrid,Math.max(0,carouselCapacity-participantPage.length),'participant-open-slot');
 }
-if(restore)(focus||document.querySelector('[data-filter][aria-pressed="true"]')).focus({preventScroll:true});
+if(restoreJudgeFocus&&!modeSwitch.hidden)modeSwitch.focus({preventScroll:true});
+else if(restore)(focus||document.querySelector('[data-filter][aria-pressed="true"]')).focus({preventScroll:true});
 }
 function slide(step){
 if (view !== 'carousel' || index+step<0 || index+step>=pageCount) return;
@@ -1451,6 +1459,7 @@ $('.works-list-close').onclick=closeList;
 listPanel.addEventListener('close',()=>{if(!listPanel.open)closeList()});
 const candidateFilter = $('[data-filter=candidates]');
 const modeSwitch = $('#judging-mode');
+const participantJudgeControls = el('div','modes participant-judge-controls');
 
 function selectFilter(value) {
   if (value === 'candidates' && !window.kocJudgeMemo?.enabled) return;
