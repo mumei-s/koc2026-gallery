@@ -10,7 +10,7 @@ function mountPromptComposer(root,copyFn){
  const copy=el('button','プロンプトをコピー');copy.type='submit';copy.className='personal-prompt-copy';
  const reset=el('button','原本に戻す');reset.type='button';reset.className='secondary prompt-reset';
  const status=el('p','');status.className='status';status.setAttribute('role','status');
- reset.onclick=()=>{if(editor.value!==PROMPT&&!confirm('編集内容を消して、企画の原本に戻しますか？'))return;editor.value=PROMPT;editor.scrollTop=0;status.textContent='原本に戻しました。';copy.disabled=false};
+ reset.onclick=()=>{if(!confirm('本当に原本に戻しますか？\n編集中の内容は消えます。'))return;editor.value=PROMPT;editor.scrollTop=0;status.textContent='原本に戻しました。';copy.disabled=false};
  editor.addEventListener('input',()=>{copy.disabled=!editor.value.trim();status.textContent=''});
  form.addEventListener('submit',async e=>{e.preventDefault();if(!editor.value.trim())return;try{await copyFn(editor.value);status.textContent='プロンプト全文をコピー用に用意しました。ChatGPTへ貼り付けてください。'}catch(x){status.textContent=x.message||'コピーできませんでした。本文を長押ししてコピーしてください。'}});
  form.append(title,guide,label,editor,copy,reset,status);root.replaceChildren(form);
