@@ -1,25 +1,31 @@
 {
   "id": "./",
-  "name": "わかまこ企画HP｜黄金世代",
-  "short_name": "わかまこ",
+  "name": "キング・オブ・コミュ障2026 大会ガイド",
+  "short_name": "K・O・C",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f0e4",
-  "theme_color": "#21172d",
+  "background_color": "#100a1a",
+  "theme_color": "#100a1a",
   "icons": [
     {
-      "src": "assets/wakamako-icon-192-v30.png",
+      "src": "icons/mako-koc-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/wakamako-icon-512-v30.png",
+      "src": "icons/mako-koc-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icons/mako-koc-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

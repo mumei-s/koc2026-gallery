@@ -1,0 +1,93 @@
+#judging-mode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3em;
+}
+#judging-mode::before {
+  content: "";
+  flex: none;
+  width: 1.55em;
+  height: .9em;
+  border: 1px solid #b89cbe;
+  border-radius: 1em;
+  background: radial-gradient(circle at .43em 50%, #d7c2dc .29em, transparent .33em) #2b1e34;
+}
+#judging-mode[aria-checked="true"] {
+  color: #ffdfaa;
+  border-color: #dfbd80;
+  background: #3d2b40;
+}
+#judging-mode[aria-checked="true"]::before {
+  border-color: #f3d39e;
+  background: radial-gradient(circle at calc(100% - .43em) 50%, #39223f .29em, transparent .33em) #f2d29d;
+}
+
+#grid .judge-memo-trigger[data-has-memo],
+#grid .judge-memo-trigger[data-is-candidate] {
+  border-color: #dfbd80;
+  background: #3d2b40;
+  color: #ffdfaa;
+}
+
+@media (max-width: 700px) {
+  #grid.carousel .actions .judge-memo-trigger {
+    font-size: clamp(14px, 3.7vw, 1rem);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+#judge-memo-dialog {
+  box-sizing: border-box;
+  width: min(30rem, calc(100% - 1rem));
+  max-width: none;
+  max-height: calc(100% - 1rem);
+  max-height: calc(100dvh - 1rem);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #b68bc9;
+  border-radius: .8rem;
+  background: #1c1227;
+  color: #faf2ff;
+  box-shadow: 0 .8rem 3rem #09040fbd;
+}
+
+#judge-memo-dialog::backdrop { background: #08040edb; }
+.judge-memo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  border-bottom: 1px solid #674c78;
+  padding: .5rem .85rem;
+  background: linear-gradient(110deg, #3c234e, #261733);
+}
+
+.judge-memo-top h2 { margin: 0; font: 700 1.35rem/1.25 var(--mako-heading, serif); }
+.judge-memo-close { flex: none; min-height: 2.75rem; }
+.judge-memo-content { padding: .8rem .9rem .9rem; }
+#judge-memo-work { overflow-wrap: anywhere; }
+.judge-memo-author { margin: 0; font-size: .85rem; color: #dec7e7; }
+.judge-memo-title { margin: .15rem 0 .4rem; font-weight: 700; line-height: 1.4; }
+.judge-memo-candidate { display: flex; align-items: center; gap: .5rem; width: fit-content; min-height: 2.75rem; cursor: pointer; }
+.judge-memo-candidate input { display: inline-block; width: 1.15rem; height: 1.15rem; min-height: 0; padding: 0; margin: 0; accent-color: #e5b8fd; }
+.judge-memo-label { display: block; margin: .35rem 0 .22rem; font-size: .85rem; font-weight: 700; }
+#judge-memo-text {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  min-height: 5rem;
+  max-height: 40vh;
+  resize: vertical;
+  padding: .5rem .65rem;
+  border: 1px solid #8b6b9b;
+  border-radius: .4rem;
+  background: #100b18;
+  color: #faf2ff;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+#judge-memo-text:focus-visible { outline: 2px solid #e8bffa; outline-offset: 2px; }
+.judge-memo-status { margin: .55rem 0 0; font-size: .8rem; color: #dec7e7; line-height: 1.45; }
