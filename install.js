@@ -15,12 +15,18 @@ else{message.textContent='ブラウザのメニュー（︙または…）から
 if(isDemo&&!installed())message.textContent+='\n見本を追加する場合は、見本のURL（?demo=1）を開いたまま追加してください。';
 dialog.showModal()}
 button.addEventListener('click',async()=>{if(installed()||!pending){guide();return}const event=pending;pending=null;try{await event.prompt();await event.userChoice}catch{guide()}});
-async function shareHome(){
- const url='https://mumei-s.github.io/koc2026-gallery/'+(isDemo?'?demo=1':'');
- if(typeof navigator.share==='function'){try{await navigator.share({title:'わかまこ企画HP',url});return}catch(e){if(e?.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(url);message.textContent='HPのURLをコピーしました。';if(!dialog.open)dialog.showModal()}catch{const copy=document.getElementById('copyDialog'),field=document.getElementById('copyText');if(dialog.open)dialog.close();field.value=url;if(!copy.open)copy.showModal();field.select()}
-}
-document.getElementById('shareHome').onclick=shareHome;
-document.getElementById('installGuideShare').onclick=shareHome;
+const preview=document.getElementById('sharePreview'), title=document.getElementById('sharePreviewTitle'), shareUrlText=document.getElementById('sharePreviewUrl'), shareStatus=document.getElementById('sharePreviewStatus');
+let selectedShare=null;
+function shareLink(maker=false){const u=new URL('https://mumei-s.github.io/koc2026-gallery/');if(isDemo)u.searchParams.set('demo','1');u.searchParams.set('v','32');if(maker)u.hash='maker';return u.href}
+function dataFor(maker=false){return {title:maker?'黄金世代・参戦プロンプトメーカー':'わかまこ企画HP',url:shareLink(maker)}}
+function openShare(maker=false){selectedShare=dataFor(maker);title.textContent=selectedShare.title;shareUrlText.textContent=selectedShare.url;document.getElementById('sharePreviewMode').textContent=isDemo?'見本ページ':'本番ページ';shareStatus.textContent='';document.getElementById('shareNative').hidden=typeof navigator.share!=='function';if(!preview.open)preview.showModal()}
+async function copyLink(data){try{await navigator.clipboard.writeText(data.url);shareStatus.textContent='URLをコピーしました。'}catch{const d=document.getElementById('copyDialog'),field=document.getElementById('copyText');if(preview.open)preview.close();if(dialog.open)dialog.close();field.value=data.url;if(!d.open)d.showModal();field.select()}}
+async function nativeShare(data){if(typeof navigator.share==='function'){try{await navigator.share(data);return}catch(e){if(e?.name==='AbortError')return}}if(!preview.open)openShare(false);await copyLink(data)}
+window.openWakamakoShare=openShare;
+document.getElementById('shareHome').onclick=()=>openShare(false);
+document.getElementById('shareNative').onclick=()=>{if(selectedShare)nativeShare(selectedShare)};
+document.getElementById('shareCopy').onclick=()=>{if(selectedShare)copyLink(selectedShare)};
+document.getElementById('sharePreviewClose').onclick=()=>preview.close();
+document.getElementById('installGuideShare').onclick=()=>nativeShare(dataFor(false));
 document.getElementById('installClose').onclick=()=>dialog.close();
 })()

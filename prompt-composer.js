@@ -2,11 +2,12 @@
 function makerShareUrl(href){
  const base='https://mumei-s.github.io/koc2026-gallery/';
  const query=String(href).split('#')[0].split('?')[1]||'';
- return base+(query.split('&').includes('demo=1')?'?demo=1':'')+'#maker';
+ return base+(query.split('&').includes('demo=1')?'?demo=1&v=32':'?v=32')+'#maker';
 }
 function mountMakerShare(button,status,copyFn){
  if(!button||!status)return;
  button.addEventListener('click',async()=>{
+ if(typeof window.openWakamakoShare==='function'){window.openWakamakoShare(true);return}
  const url=makerShareUrl(location.href);
  status.textContent='';
  if(typeof navigator.share==='function'){
