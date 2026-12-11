@@ -28,7 +28,7 @@ adminApi=async(action,data={})=>{
  throw Error('お試し対象外です。');
 };
 const sections=['account','join','directory','maker','generation','support','commentPanel','related','admin'];
-function route(){let target=location.hash.slice(1)||'home';if(target==='admin-login')target='admin';if(target==='makoBlock'||target==='magazineBlock')target='related';if(target==='account'||target==='activate')target='join';if(target==='admin'&&!gateOpen){target=lastRoute==='admin'?'home':lastRoute;$('previewPass').value='';text('previewGateStatus','');if(!gate.open)gate.showModal()}if(!sections.includes(target))target='home';lastRoute=target;$('portalHome').hidden=target!=='home';document.querySelector('.hero').hidden=target!=='home';$('backHome').hidden=target==='home';$('announce').classList.toggle('not-home',target!=='home');for(const id of sections)$(id).hidden=id!==target&&!(id==='maker'&&target==='home');window.scrollTo(0,0)}
+function route(){let target=location.hash.slice(1)||'home';if(target==='admin-login')target='admin';if(target==='makoBlock'||target==='magazineBlock')target='related';if(target==='account'||target==='activate')target='join';if(target==='admin'&&!gateOpen){target=lastRoute==='admin'?'home':lastRoute;$('previewPass').value='';text('previewGateStatus','');if(!gate.open)gate.showModal()}if(!sections.includes(target))target='home';lastRoute=target;$('portalHome').hidden=target!=='home';document.querySelector('.hero').hidden=target!=='home';$('backHome').hidden=target==='home';$('announce').classList.toggle('not-home',target!=='home');for(const id of sections)$(id).hidden=id!==target&&!(id==='maker'&&target==='home');if(target==='maker')$('makerPocket').open=true;else if(target==='home')$('makerPocket').open=false;window.scrollTo(0,0)}
 function memberUI(){const row=demoRows.find(x=>x.note_id===selectedId);own=row||null;$('noteid').readOnly=!!row;$('leave').hidden=!row;$('saveMember').textContent=row?'お試し内容を更新':'お試し登録';text('myStatus',row?'お試し登録済み｜編集できます。':'パスワードなしで登録を試せます。');if(row)fillOwn();$('newPasswordFields').hidden=true;for(const id of ['newPassword','newPasswordConfirm']){$(id).required=false;$(id).disabled=true}$('issuedBox').hidden=true}
 $('demoNotice').hidden=false;$('demoReset').onclick=()=>location.reload();
 $('existingMemberLink').hidden=true;$('codeHelp').textContent='お試し版ではパスワード不要。名簿の登録・編集を試せます。';$('agree').parentElement.lastChild.textContent='お試しデータの表示に同意する';$('registration').querySelector('p.muted').textContent='紹介記事は最大2本。入力内容はこのページ内のみで使用します。';
@@ -42,7 +42,7 @@ $('leave').onclick=()=>{if(!selectedId||!confirm('お試し登録を取り消し
 const cancel=()=>{if(gate.open)gate.close();history.replaceState(null,'','#'+lastRoute);route()};
 $('previewCancel').onclick=cancel;gate.addEventListener('cancel',e=>{e.preventDefault();cancel()});
 $('previewGateForm').onsubmit=e=>{e.preventDefault();if($('previewPass').value!=='0000'){text('previewGateStatus','パスコードが違います。');return}gateOpen=true;adminRole='owner';gate.close();$('ownerTab').hidden=false;localSettings();localDirectory();loadOwners();sampleStatus('管理室を開きました。');route()};
-window.addEventListener('hashchange',route);
+document.querySelector('.main-menu a[href="#maker"]').addEventListener('click',()=>$('makerPocket').open=true);window.addEventListener('hashchange',route);
 memberUI();localSettings();localDirectory();route();
 text('connection','共有用お試しモード｜本番の登録・変更は行いません。');
 })()
