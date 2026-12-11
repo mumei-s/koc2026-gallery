@@ -2,7 +2,7 @@
 function makerShareUrl(href){
  const base='https://mumei-s.github.io/koc2026-gallery/';
  const query=String(href).split('#')[0].split('?')[1]||'';
- return base+(query.split('&').includes('demo=1')?'?demo=1&v=34':'?v=34')+'#maker';
+ return base+(query.split('&').includes('demo=1')?'?demo=1&v=35':'?v=35')+'#maker';
 }
 function mountMakerShare(button,status,copyFn){
  if(!button||!status)return;
