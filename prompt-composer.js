@@ -9,7 +9,7 @@ function buildPrefilledPrompt(values){
 function mountPromptComposer(root,copyFn){
  if(!root)return;
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
- const form=el('form');form.className='prefill-prompt';const intro=el('p','決まっている項目だけ入力。空欄はChatGPTで質問されます。');intro.className='muted';form.append(el('h3','自分の参戦プロンプトを作る'),intro);
+ const form=el('form');form.className='prefill-prompt';const intro=el('p','ここから直接入力できます。入力内容を反映してコピーを押すだけ。空欄はChatGPTで質問されます。');intro.className='muted';form.append(el('h3','自分の参戦プロンプトを作る'),intro);
  const field=(label,input)=>{const l=el('label',label);l.append(input);form.append(l);return l};
  const url=el('input');url.type='url';url.placeholder='https://note.com/あなたのID';url.maxLength=320;field('noteのURL（任意）',url);
  const choice=el('select');for(const [v,label] of [['','ChatGPTで候補を考える'],['わかまこ世代','わかまこ世代'],['黄金世代','黄金世代'],['まこの世代','まこの世代'],['custom','自由記載']]){const o=el('option',label);o.value=v;choice.append(o)}field('世代名（任意）',choice);
@@ -24,4 +24,22 @@ function mountPromptComposer(root,copyFn){
  form.addEventListener('input',refresh);form.addEventListener('change',refresh);
  form.addEventListener('submit',async e=>{e.preventDefault();try{const v=buildPrefilledPrompt(values());output.value=v;await copyFn(v);status.textContent='入力内容を反映したプロンプトを用意しました。ChatGPTへ貼り付けてください。'}catch(x){status.textContent=x.message}});
  root.replaceChildren(form);refresh();
+}
+function makerShareUrl(href){
+ const base='https://mumei-s.github.io/koc2026-gallery/';
+ const query=String(href).split('#')[0].split('?')[1]||'';
+ return base+(query.split('&').includes('demo=1')?'?demo=1':'')+'#maker';
+}
+function mountMakerShare(button,status,copyFn){
+ if(!button||!status)return;
+ button.addEventListener('click',async()=>{
+ const url=makerShareUrl(location.href);
+ status.textContent='';
+ if(typeof navigator.share==='function'){
+  try{await navigator.share({title:'黄金世代・参戦プロンプトメーカー',url});return}
+  catch(e){if(e&&e.name==='AbortError')return}
+ }
+ try{await copyFn(url);status.textContent='共有リンクを用意しました。コピーして送ってください。'}
+ catch(e){status.textContent='共有リンク：'+url}
+ });
 }
