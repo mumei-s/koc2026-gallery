@@ -9,18 +9,18 @@ function buildPrefilledPrompt(values){
 function mountPromptComposer(root,copyFn){
  if(!root)return;
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
- const form=el('form');form.className='prefill-prompt';const intro=el('p','ここから直接入力できます。入力内容を反映してコピーを押すだけ。空欄はChatGPTで質問されます。');intro.className='muted';form.append(el('h3','自分の参戦プロンプトを作る'),intro);
+ const form=el('form');form.className='prefill-prompt';const intro=el('p','ここから直接入力できます。入力内容が下の完成プロンプトに反映されます。空欄はChatGPTで質問されます。');intro.className='muted';form.append(el('h3','① 企画プロンプト入力画面'),intro);
  const field=(label,input)=>{const l=el('label',label);l.append(input);form.append(l);return l};
  const url=el('input');url.type='url';url.placeholder='https://note.com/あなたのID';url.maxLength=320;field('noteのURL（任意）',url);
  const choice=el('select');for(const [v,label] of [['','ChatGPTで候補を考える'],['わかまこ世代','わかまこ世代'],['黄金世代','黄金世代'],['まこの世代','まこの世代'],['custom','自由記載']]){const o=el('option',label);o.value=v;choice.append(o)}field('世代名（任意）',choice);
  const custom=el('input');custom.maxLength=60;custom.placeholder='希望する世代名';const customLabel=field('自由記載の世代名',custom);customLabel.hidden=true;
  const message=el('input');message.maxLength=100;message.placeholder='例：私も参戦！！';field('参戦メッセージ（任意）',message);
  const hint=el('p','キャラクター画像はChatGPTに添付してください。画像そのものはコピーされません。');hint.className='muted';form.append(hint);
- const button=el('button','入力内容を反映してコピー');button.type='submit';button.className='personal-prompt-copy';form.append(button);
- const status=el('p','');status.setAttribute('role','status');status.className='status';form.append(status);
- const details=el('details');details.className='prompt-preview-details';details.append(el('summary','コピーするプロンプトを確認'));const output=el('textarea');output.readOnly=true;output.rows=7;output.setAttribute('aria-label','コピーするプロンプト');details.append(output);form.append(details);
+ const button=el('button','完成品をコピー');button.type='submit';button.className='personal-prompt-copy';
+ const status=el('p','');status.setAttribute('role','status');status.className='status';
+ const result=el('div');result.className='prompt-result';result.append(el('h3','② 完成プロンプト'));const note=el('p','入力内容を反映した完成品です。確認してからコピーしてください。');result.append(note);const output=el('textarea');output.readOnly=true;output.rows=6;output.setAttribute('aria-label','入力内容を反映した完成プロンプト');result.append(output);form.append(result,button,status);
  const values=()=>({url:url.value,generation:choice.value==='custom'?custom.value:choice.value,message:message.value});
- function refresh(){customLabel.hidden=choice.value!=='custom';custom.required=choice.value==='custom';try{output.value=buildPrefilledPrompt(values());status.textContent=''}catch(e){output.value='';status.textContent=e.message}}
+ function refresh(){customLabel.hidden=choice.value!=='custom';custom.required=choice.value==='custom';try{output.value=buildPrefilledPrompt(values());output.scrollTop=0;button.disabled=false;status.textContent=''}catch(e){output.value='';button.disabled=true;status.textContent=e.message}}
  form.addEventListener('input',refresh);form.addEventListener('change',refresh);
  form.addEventListener('submit',async e=>{e.preventDefault();try{const v=buildPrefilledPrompt(values());output.value=v;await copyFn(v);status.textContent='入力内容を反映したプロンプトを用意しました。ChatGPTへ貼り付けてください。'}catch(x){status.textContent=x.message}});
  root.replaceChildren(form);refresh();
