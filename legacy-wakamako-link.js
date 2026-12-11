@@ -1,1 +1,1 @@
-(()=>{const u=new URL(location.href);if(u.searchParams.get('demo')==='1'||/^(?:2[8-9]|3[0-7])$/.test(u.searchParams.get('v')||'')){const target=new URL("https://mumei-s.github.io/mumei-adventure-creators/halloween-exhibition/autumn-suki-exhibit/");target.search=u.search;target.hash=u.hash;location.replace(target.href)}})();
+(()=>{const u=new URL(location.href);if(u.searchParams.get('demo')==='1'||/^(?:2[8-9]|3[0-7])$/.test(u.searchParams.get('v')||'')){const target=new URL('./wakamako/',u);target.search=u.search;target.hash=u.hash;location.replace(target.href)}})();
