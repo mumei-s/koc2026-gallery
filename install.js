@@ -15,5 +15,12 @@ else{message.textContent='ブラウザのメニュー（︙または…）から
 if(isDemo&&!installed())message.textContent+='\n見本を追加する場合は、見本のURL（?demo=1）を開いたまま追加してください。';
 dialog.showModal()}
 button.addEventListener('click',async()=>{if(installed()||!pending){guide();return}const event=pending;pending=null;try{await event.prompt();await event.userChoice}catch{guide()}});
+async function shareHome(){
+ const url='https://mumei-s.github.io/koc2026-gallery/'+(isDemo?'?demo=1':'');
+ if(typeof navigator.share==='function'){try{await navigator.share({title:'わかまこ企画HP',url});return}catch(e){if(e?.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);message.textContent='HPのURLをコピーしました。';if(!dialog.open)dialog.showModal()}catch{const copy=document.getElementById('copyDialog'),field=document.getElementById('copyText');if(dialog.open)dialog.close();field.value=url;if(!copy.open)copy.showModal();field.select()}
+}
+document.getElementById('shareHome').onclick=shareHome;
+document.getElementById('installGuideShare').onclick=shareHome;
 document.getElementById('installClose').onclick=()=>dialog.close();
 })()

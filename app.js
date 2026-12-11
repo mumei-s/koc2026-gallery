@@ -1,5 +1,5 @@
 
-const ORIGINALS=["./assets/hero.webp", "./assets/join.webp", "./assets/maker.webp"];
+const ORIGINALS=["./assets/hero.webp", "./assets/join.webp", "./assets/recruitment.webp"];
 'use strict';
 const BASE='https://slamzhgsawfnmwlejgqp.supabase.co', KEY='sb_publishable_fh6wIQW4iKvCPd99oD2vZg_w1Yn2KMh';
 const $=id=>document.getElementById(id), text=(id,v)=>$(id).textContent=v, fields='note_id,display_name,participation_role,generation_name,article_1,article_2,approved,created_at';
