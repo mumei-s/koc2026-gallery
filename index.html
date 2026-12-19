@@ -1215,11 +1215,11 @@ const sampleCovers={n8c03103e9874:'samples/n8c03103e9874.webp'};
 const carouselCapacity = 6;
 let pageCount=1;
 const filmPrefs={};
-let filmObserver,participantFilm=null;
-const syncParticipantFilm=()=>participantFilm?._syncImages?.();
-document.addEventListener('visibilitychange',syncParticipantFilm);
-window.addEventListener('resize',syncParticipantFilm,{passive:true});
-if(typeof IntersectionObserver!=='function')window.addEventListener('scroll',syncParticipantFilm,{passive:true});
+let filmObserver,introFilm=null,participantFilm=null;
+const syncFilms=()=>{introFilm?._syncImages?.();participantFilm?._syncImages?.();};
+document.addEventListener('visibilitychange',syncFilms);
+window.addEventListener('resize',syncFilms,{passive:true});
+if(typeof IntersectionObserver!=='function')window.addEventListener('scroll',syncFilms,{passive:true});
 function createFilm(key,label,articles){
   const optCover=w=>{
     const cover=coverBase(w.cover);
@@ -1245,21 +1245,16 @@ function createFilm(key,label,articles){
   speed.value=pref.speed;controls.append(stop,speed);film.append(controls);
   const viewport=el('div','film-viewport');viewport.setAttribute('aria-hidden','true');
   const track=el('div','film-track'),set=el('div','film-set'),count=Math.max(thumbs.length,Math.ceil(12/thumbs.length)*thumbs.length);
-  const staged=key==='participants';
-  const pending=[],pictures=[];
+  const pictures=[];
   for(let i=0;i<count;i++){
     const pic=el('img','film-thumb');pic.alt='';pic.width=240;pic.height=126;pic.decoding='async';
-    if(!staged){
-      if(i<thumbs.length)pending.push(new Promise(resolve=>{pic.addEventListener('load',resolve,{once:true});pic.addEventListener('error',resolve,{once:true});}));
-      pic.src=thumbs[i%thumbs.length];
-    }
     pictures.push(pic);set.append(pic);
   }
   const repeat=set.cloneNode(true);
   pictures.push(...repeat.children);
   track.append(set,repeat);viewport.append(track);film.append(viewport);
   let raf=0,last=-Infinity;
-  const refresh=()=>{film.classList.toggle('film-paused',pref.paused);film.style.setProperty('--film-duration',(count*[4.8,3.1,1.8][pref.speed])+'s');stop.textContent=pref.paused?'再生':'停止';stop.setAttribute('aria-pressed',String(pref.paused));if(staged)syncFilm();};
+  const refresh=()=>{film.classList.toggle('film-paused',pref.paused);film.style.setProperty('--film-duration',(count*[4.8,3.1,1.8][pref.speed])+'s');stop.textContent=pref.paused?'再生':'停止';stop.setAttribute('aria-pressed',String(pref.paused));syncFilm();};
   function loadFrame(i){
     const pic=pictures[i];
     if(pic.hasAttribute('src'))return;
@@ -1269,6 +1264,10 @@ function createFilm(key,label,articles){
   function syncFilm(){
     if(raf)cancelAnimationFrame(raf);
     raf=0;
+    if(typeof IntersectionObserver!=='function'&&film.isConnected){
+      const area=viewport.getBoundingClientRect();
+      film.classList.toggle('film-offscreen',area.bottom<=0||area.top>=window.innerHeight);
+    }
     const hidden=document.hidden||film.classList.contains('film-offscreen');
     film.classList.toggle('film-tab-hidden',document.hidden);
     if(!film.isConnected||hidden)return;
@@ -1281,7 +1280,8 @@ function createFilm(key,label,articles){
     if(now-last>=160){
       const area=viewport.getBoundingClientRect(),first=pictures[0].getBoundingClientRect();
       const step=pictures[1].getBoundingClientRect().left-first.left;
-      if(step>0&&area.width>0&&area.bottom>0&&area.top<window.innerHeight){
+      if(area.bottom<=0||area.top>=window.innerHeight)return;
+      if(step>0&&area.width>0){
         const from=Math.max(0,Math.floor((area.left-first.left)/step));
         const visible=Math.min(pictures.length-1,Math.floor((area.right-first.left)/step));
         const ahead=Math.min(pictures.length-1,visible+Math.max(3,Math.ceil(area.width/step)));
@@ -1293,17 +1293,16 @@ function createFilm(key,label,articles){
     if(!pref.paused||!film.classList.contains('film-ready'))raf=requestAnimationFrame(loadAhead);
   }
   stop.onclick=()=>{pref.paused=!pref.paused;refresh();};speed.onchange=()=>{pref.speed=Number(speed.value);refresh();};refresh();
-  if(staged){
-    film._syncImages=syncFilm;
-    requestAnimationFrame(syncFilm);
-  }else Promise.all(pending).then(()=>film.classList.add('film-ready'));
+  film._syncImages=syncFilm;
   if(typeof IntersectionObserver==='function'){
-    filmObserver??=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{
-      target.classList.toggle('film-offscreen',!isIntersecting);
-      target._syncImages?.();
-    }));
-    film.classList.add('film-offscreen');filmObserver.observe(film);
-  }
+    // The controls can enter the screen before any frames are visible.
+    filmObserver??=new IntersectionObserver(items=>items.forEach(({target,intersectionRatio})=>{
+      const reel=target.parentElement;
+      reel.classList.toggle('film-offscreen',intersectionRatio<0.001);
+      reel._syncImages?.();
+    }),{threshold:0.001});
+    film.classList.add('film-offscreen');filmObserver.observe(viewport);
+  }else requestAnimationFrame(syncFilm);
   return film;
 }
 function draw(restore){const keys=norm(field.value).trim().split(/\s+/).filter(Boolean),pool=works.filter(w=>{
@@ -1318,21 +1317,22 @@ const participantPage=submissions.slice(index*carouselCapacity,(index+1)*carouse
 const visible=view==='carousel'?[...intro,...participantPage]:[...intro,...submissions];
 const restoreJudgeFocus=document.activeElement===modeSwitch;
 const cardView=view==='carousel', showSlots=cardView&&filter==='all'&&keys.length===0;
-// Keep the full participant reel mounted when only the six-card page changes.
+// Keep both reels mounted when only the six-card page changes.
+const keepIntro=showSlots&&introFilm?.parentNode===grid?introFilm:null;
 const keepFilm=showSlots&&participantFilm?.parentNode===grid?participantFilm:null;
 for(const child of [...grid.children]){
-  if(child===keepFilm)continue;
-  if(child.classList.contains('article-film'))filmObserver?.unobserve(child);
+  if(child===keepIntro||child===keepFilm)continue;
+  if(child.classList.contains('article-film'))filmObserver?.unobserve(child.querySelector('.film-viewport'));
   child.remove();
 }
 grid.className='grid '+view;
+introFilm=keepIntro;participantFilm=keepFilm;
 const appendGrid=(...nodes)=>nodes.forEach(node=>grid.insertBefore(node,keepFilm));
 const introGrid=cardView?el('div','fixed-intro-grid'):grid;
 const participantGrid=cardView?el('div','participant-grid'):grid;
 if(cardView){
-  if(intro.length||showSlots)appendGrid(introGrid);
-  const introFilm=showSlots?createFilm('intro','企画・審査員',intro.flat()):null;
-  if(introFilm)appendGrid(introFilm);
+  if(intro.length||showSlots)grid.insertBefore(introGrid,keepIntro||keepFilm);
+  if(showSlots&&!introFilm){introFilm=createFilm('intro','企画・審査員',intro.flat());if(introFilm)appendGrid(introFilm);}
   const divider=el('div','article-divider');divider.setAttribute('aria-hidden','true');appendGrid(divider);
   const title=el('h3','entry-section-label participant-heading');title.append(el('span','works-heading-part','参加者記事'));title.id='participants';if(pageCount>1){const counter=el('span','participant-page-count',`${index+1}/${pageCount}`);counter.setAttribute('aria-label',`全${pageCount}ページ中、${index+1}ページ目`);title.append(counter);}appendGrid(title,participantGrid);
   if(!modeSwitch.hidden)appendGrid(participantJudgeControls);
