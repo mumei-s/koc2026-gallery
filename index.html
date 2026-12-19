@@ -1005,7 +1005,7 @@ body:has(#works-list-panel[open]){overflow:hidden}
 .film-track,.film-set{display:flex;width:max-content}
 .film-set{gap:4px;padding-inline-end:4px}
 .film-track{animation:article-film-loop var(--film-duration,36s) linear infinite;animation-play-state:paused}
-.film-ready:not(.film-paused):not(.film-offscreen) .film-track{animation-play-state:running}
+.film-ready:not(.film-paused):not(.film-offscreen):not(.film-tab-hidden) .film-track{animation-play-state:running}
 .film-thumb{display:block;flex:none;width:clamp(94px,14vw,160px);height:auto;aspect-ratio:1.91;object-fit:contain;background:#23152e}
 @keyframes article-film-loop{to{transform:translateX(-50%)}}
 #grid .article-film{color:#f6f3f6;--film-accent:#ded4eb;--film-edge:#79747f;--film-hole:#d8d3de;--film-metal:#414047;--film-base:#151419;--film-halo:#a69daf32;--film-text:#f5eff8;--film-mid:#aaa2b3}
@@ -1216,6 +1216,10 @@ const carouselCapacity = 6;
 let pageCount=1;
 const filmPrefs={};
 let filmObserver,participantFilm=null;
+const syncParticipantFilm=()=>participantFilm?._syncImages?.();
+document.addEventListener('visibilitychange',syncParticipantFilm);
+window.addEventListener('resize',syncParticipantFilm,{passive:true});
+if(typeof IntersectionObserver!=='function')window.addEventListener('scroll',syncParticipantFilm,{passive:true});
 function createFilm(key,label,articles){
   const optCover=w=>{
     const cover=coverBase(w.cover);
@@ -1241,18 +1245,65 @@ function createFilm(key,label,articles){
   speed.value=pref.speed;controls.append(stop,speed);film.append(controls);
   const viewport=el('div','film-viewport');viewport.setAttribute('aria-hidden','true');
   const track=el('div','film-track'),set=el('div','film-set'),count=Math.max(thumbs.length,Math.ceil(12/thumbs.length)*thumbs.length);
-  const pending=[];
+  const staged=key==='participants';
+  const pending=[],pictures=[];
   for(let i=0;i<count;i++){
     const pic=el('img','film-thumb');pic.alt='';pic.width=240;pic.height=126;pic.decoding='async';
-    if(i<thumbs.length)pending.push(new Promise(resolve=>{pic.addEventListener('load',resolve,{once:true});pic.addEventListener('error',resolve,{once:true});}));
-    if(key==='participants')pic.addEventListener('error',()=>{pic.src=fallback;},{once:true});
-    pic.src=thumbs[i%thumbs.length];set.append(pic);
+    if(!staged){
+      if(i<thumbs.length)pending.push(new Promise(resolve=>{pic.addEventListener('load',resolve,{once:true});pic.addEventListener('error',resolve,{once:true});}));
+      pic.src=thumbs[i%thumbs.length];
+    }
+    pictures.push(pic);set.append(pic);
   }
-  track.append(set,set.cloneNode(true));viewport.append(track);film.append(viewport);
-  const refresh=()=>{film.classList.toggle('film-paused',pref.paused);film.style.setProperty('--film-duration',(count*[4.8,3.1,1.8][pref.speed])+'s');stop.textContent=pref.paused?'再生':'停止';stop.setAttribute('aria-pressed',String(pref.paused));};
+  const repeat=set.cloneNode(true);
+  pictures.push(...repeat.children);
+  track.append(set,repeat);viewport.append(track);film.append(viewport);
+  let raf=0,last=-Infinity;
+  const refresh=()=>{film.classList.toggle('film-paused',pref.paused);film.style.setProperty('--film-duration',(count*[4.8,3.1,1.8][pref.speed])+'s');stop.textContent=pref.paused?'再生':'停止';stop.setAttribute('aria-pressed',String(pref.paused));if(staged)syncFilm();};
+  function loadFrame(i){
+    const pic=pictures[i];
+    if(pic.hasAttribute('src'))return;
+    pic.addEventListener('error',()=>{pic.src=fallback;},{once:true});
+    pic.src=thumbs[i%count%thumbs.length];
+  }
+  function syncFilm(){
+    if(raf)cancelAnimationFrame(raf);
+    raf=0;
+    const hidden=document.hidden||film.classList.contains('film-offscreen');
+    film.classList.toggle('film-tab-hidden',document.hidden);
+    if(!film.isConnected||hidden)return;
+    last=-Infinity;
+    raf=requestAnimationFrame(loadAhead);
+  }
+  function loadAhead(now){
+    raf=0;
+    if(!film.isConnected||document.hidden||film.classList.contains('film-offscreen'))return;
+    if(now-last>=160){
+      const area=viewport.getBoundingClientRect(),first=pictures[0].getBoundingClientRect();
+      const step=pictures[1].getBoundingClientRect().left-first.left;
+      if(step>0&&area.width>0&&area.bottom>0&&area.top<window.innerHeight){
+        const from=Math.max(0,Math.floor((area.left-first.left)/step));
+        const visible=Math.min(pictures.length-1,Math.floor((area.right-first.left)/step));
+        const ahead=Math.min(pictures.length-1,visible+Math.max(3,Math.ceil(area.width/step)));
+        for(let i=from;i<=ahead;i++)loadFrame(i);
+        if(!film.classList.contains('film-ready')&&visible>=from&&pictures.slice(from,visible+1).every(pic=>pic.hasAttribute('src')&&pic.complete))film.classList.add('film-ready');
+      }
+      last=now;
+    }
+    if(!pref.paused||!film.classList.contains('film-ready'))raf=requestAnimationFrame(loadAhead);
+  }
   stop.onclick=()=>{pref.paused=!pref.paused;refresh();};speed.onchange=()=>{pref.speed=Number(speed.value);refresh();};refresh();
-  Promise.all(pending).then(()=>film.classList.add('film-ready'));
-  if(typeof IntersectionObserver==='function'){filmObserver??=new IntersectionObserver(items=>items.forEach(item=>item.target.classList.toggle('film-offscreen',!item.isIntersecting)));film.classList.add('film-offscreen');filmObserver.observe(film);}
+  if(staged){
+    film._syncImages=syncFilm;
+    requestAnimationFrame(syncFilm);
+  }else Promise.all(pending).then(()=>film.classList.add('film-ready'));
+  if(typeof IntersectionObserver==='function'){
+    filmObserver??=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{
+      target.classList.toggle('film-offscreen',!isIntersecting);
+      target._syncImages?.();
+    }));
+    film.classList.add('film-offscreen');filmObserver.observe(film);
+  }
   return film;
 }
 function draw(restore){const keys=norm(field.value).trim().split(/\s+/).filter(Boolean),pool=works.filter(w=>{
