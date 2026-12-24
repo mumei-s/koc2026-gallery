@@ -4,7 +4,7 @@ window.addEventListener('beforeinstallprompt', event => {
   window.kocInstallPrompt = event;
 });
 </script><script defer src="install.js?v=2"></script><link rel="manifest" href="manifest.webmanifest?v=2"><link rel="apple-touch-icon" sizes="180x180" href="icons/mako-koc-apple-180.png"><link rel="icon" type="image/png" sizes="48x48" href="icons/mako-koc-favicon-48.png"><link rel="preconnect" href="https://assets.st-note.com"><title>キング・オブ・コミュ障2026｜大会ガイド</title>
-<link rel="preload" as="image" type="image/avif" imagesrcset="thumbs/cover-320.avif 320w, thumbs/cover-520.avif 520w, thumbs/cover-800.avif 800w, thumbs/cover-1240.avif 1240w" imagesizes="(min-width: 760px) 680px, 90vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" imagesrcset="thumbs/cover-320.avif 320w, thumbs/cover-520.avif 520w, thumbs/cover-800.avif 800w, thumbs/cover-1240.avif 1240w" imagesizes="(min-width: 760px) 740px, 100vw" fetchpriority="high">
 <link rel="canonical" href="https://mumei-s.github.io/koc2026-gallery/">
 <meta name="description" content="うまく話せなかったあの日を、作品に。こあく まこ主催「キング・オブ・コミュ障2026」の参加記事を巡る大会ガイド。応募方法、審査員、発表日もこちらから。制作・編集は無名S note。">
 <meta property="og:type" content="website">
@@ -1184,44 +1184,56 @@ main .awards-judges + .organizer-finale{margin:10px auto 0;padding:8px 0 0;borde
 .final-awards{width:100%;max-width:680px;margin:0 auto}
 main .organizer-finale + .works-section{margin-top:10px;padding-top:8px}
 
-/* Extend each artwork's own texture instead of leaving flat side gutters.
-   Foreground illustration sizes are unchanged; cached responsive image bytes
-   are reused as the subtle backdrop. */
+/* Artwork-matched background crops from decoration-only regions. No
+   duplicate faces or names, no blurred filler, no image distortion. */
 main .hero .hierarchy-layout .contest-cover{
   position:relative;isolation:isolate;overflow:hidden;width:100%;max-width:756px;
   background:radial-gradient(ellipse at 25% 45%,#684186,#24132e 62%,#120c1d)
 }
-main .hero .hierarchy-layout .contest-cover::before{
-  content:"";position:absolute;inset:-5px;z-index:-1;
-  background:linear-gradient(90deg,#2a123e70,#35184412 30%,#35184412 70%,#2a123e70),var(--art-backdrop,none) center/cover no-repeat;
-  filter:blur(4px);transform:scale(1.03);pointer-events:none
-}
+/* A full-width, undistorted poster is cleaner than fabricated side wings. */
+main .hero .hierarchy-layout .contest-cover{max-width:740px}
 main .hero .hierarchy-layout .contest-cover img{
-  width:90%;max-width:680px;margin-inline:auto;
-  mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%)
-}
-.hierarchy-host::before{
-  content:"";position:absolute;inset:-4px;z-index:-1;
-  background:linear-gradient(90deg,#100c1680,#1a1128c0 55%,#1a1128a0),var(--art-backdrop,none) right center/135% auto no-repeat;
-  filter:blur(3px);pointer-events:none
+  width:100%;max-width:740px;height:auto;margin-inline:auto;mask-image:none
 }
 .hierarchy-host{background:radial-gradient(ellipse at 80% 30%,#39233e,#18101f 58%,#100d16)}
-.hierarchy-host picture{mask-image:linear-gradient(90deg,#000 0%,#000 66%,transparent 100%)}
+.hierarchy-host-top{--host-edge-scale:233.333%}
+.hierarchy-host-final{--host-edge-scale:400%}
+.hierarchy-host::before{
+  content:"";position:absolute;inset:0 0 0 auto;
+  width:calc(100% - var(--host-art-width));z-index:-1;
+  background-image:var(--art-backdrop,none);background-repeat:no-repeat;
+  background-position:right center;background-size:var(--host-edge-scale) 100%;
+  transform:scaleX(-1);pointer-events:none
+}
+.hierarchy-host picture{mask-image:none}
 main .awards-judges .judge-award-group .judge-card{
   position:relative;isolation:isolate;overflow:hidden;
+  --judge-date-width:clamp(70px,23vw,92px);
+  grid-template-columns:minmax(0,1fr) var(--judge-date-width);
+  container-type:inline-size;
   background:radial-gradient(ellipse at 90% 25%,#4d315e,#1b1424 62%,#151019)
 }
-main .awards-judges .judge-card::before{
-  content:"";position:absolute;inset:-3px;z-index:-1;
-  background:linear-gradient(90deg,#100b1680,#100b1640 60%,#20102d90),var(--art-backdrop,none) right center/cover no-repeat;
-  filter:blur(3px);pointer-events:none
-}
 main .awards-judges .judge-art{background:transparent}
-main .awards-judges .judge-art img{mask-image:linear-gradient(90deg,#000 0%,#000 96%,transparent 100%)}
+main .awards-judges .judge-art img{mask-image:linear-gradient(90deg,#000 0%,#000 99%,transparent 100%)}
 main .awards-judges .judge-date{
-  position:relative;background:linear-gradient(90deg,#180f2060,#1c102b55);
-  color:#fff4ff;text-shadow:0 1px 3px #130b1c,0 0 7px #0b0710;
-  font-weight:750
+  position:relative;isolation:isolate;overflow:hidden;background:transparent;margin-left:-5px;
+  color:#fff4ff;text-shadow:0 1px 3px #000,0 0 9px #000,0 0 4px #000;font-weight:750
+}
+main .awards-judges .judge-date::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  /* A near-square decoration-only cloud crop, proportionally scaled. */
+  background-image:linear-gradient(90deg,#110b1815,#110b1860),var(--art-backdrop,none);
+  background-repeat:no-repeat;background-position:center,98% 98%;
+  background-size:100% 100%,1160% 370%;pointer-events:none
+}
+main .awards-judges .judge-date::after{
+  /* Continue the original edge at the same scale, then gently blend into
+     the decoration-only field. No blurred or mirrored lettering. */
+  content:"";position:absolute;inset:0 auto 0 0;width:32px;z-index:-1;
+  background-image:var(--art-backdrop,none);background-repeat:no-repeat;
+  background-position:98.5% center;background-size:calc(100cqw - var(--judge-date-width)) 100%;
+  transform:scaleX(-1);mask-image:linear-gradient(90deg,transparent,#000 78%,#000);
+  pointer-events:none
 }
 .final-award-date{
   position:relative;isolation:isolate;overflow:hidden;margin-top:3px;padding:2px 6px;
@@ -1229,9 +1241,9 @@ main .awards-judges .judge-date{
   text-shadow:0 1px 3px #120b17
 }
 .final-award-date::before{
-  content:"";position:absolute;inset:-2px;z-index:-1;
-  background:linear-gradient(90deg,#1b102b99,#1b102b90),var(--art-backdrop,none) right center/cover no-repeat;
-  filter:blur(3px);pointer-events:none
+  content:"";position:absolute;inset:0;z-index:-1;
+  background-image:linear-gradient(90deg,#1b102b70,#1b102b80),var(--art-backdrop,none);background-size:100% 100%,230% 1000%;background-position:center,98% 94%;background-repeat:no-repeat;
+  pointer-events:none
 }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&amp;display=swap&amp;text=%E3%82%AD%E3%83%B3%E3%82%B0%E3%83%BB%E3%82%AA%E3%83%96%E3%82%B3%E3%83%9F%E3%83%A5%E9%9A%9C%E3%81%A8%E3%81%AF%EF%BC%9F%E5%A4%A7%E4%BC%9A%E3%82%B9%E3%82%B1%E3%82%B8%E3%83%BC%E3%83%AB%E5%BF%9C%E5%8B%9F%E6%96%B9%E6%B3%95%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85%E5%AF%A9%E6%9F%BB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E5%80%8B%E4%BA%BA%E8%B3%9E%E5%84%AA%E5%8B%9D%E7%99%BA%E8%A1%A8%E4%B8%80%E7%B7%92%E4%BC%81%E7%94%BB%E3%82%92%E6%A5%BD%E3%81%97%E3%81%BF%E3%81%BE%E3%81%9B%E3%82%93%E3%81%8B%E8%A8%98%E5%93%A1%E5%8F%82%E5%8A%A0%E8%80%85%EF%BC%8F%E6%97%A5%E3%83%95%E3%82%A3%E3%83%A0%EF%BC%8B%E7%84%A1%E5%90%8DS%20note%E5%85%B1%E5%90%8C%E3%83%9E%E3%82%AC%E9%96%89%E3%81%98%E3%82%8B">
@@ -1242,7 +1254,7 @@ main .awards-judges .judge-date{
 <div class="hero"><div class="wrap hero-layout hierarchy-layout">
 <h1 class="sr-only">キング・オブ・コミュ障2026</h1>
 <button type="button" class="install-home" aria-haspopup="dialog" aria-controls="install-guide"><span aria-hidden="true">⌂</span> ホーム画面に追加</button>
-<figure class="contest-cover"><a class="cover-art contest-article-link" href="https://note.com/koakumako/n/n62c7502a07fa" aria-label="大会告知イラストから主催の企画記事を読む"><picture><source type="image/avif" srcset="thumbs/cover-320.avif 320w, thumbs/cover-520.avif 520w, thumbs/cover-800.avif 800w, thumbs/cover-1240.avif 1240w" sizes="(min-width: 760px) 680px, 90vw"><img src="mako-announcement.webp" srcset="mako-announcement-mobile.webp 640w, mako-announcement.webp 1240w" sizes="(min-width: 760px) 680px, 90vw" width="1240" height="649" alt="こあく まこによるキング・オブ・コミュ障2026の告知サムネイル" fetchpriority="high"></picture></a></figure>
+<figure class="contest-cover"><a class="cover-art contest-article-link" href="https://note.com/koakumako/n/n62c7502a07fa" aria-label="大会告知イラストから主催の企画記事を読む"><picture><source type="image/avif" srcset="thumbs/cover-320.avif 320w, thumbs/cover-520.avif 520w, thumbs/cover-800.avif 800w, thumbs/cover-1240.avif 1240w" sizes="(min-width: 760px) 740px, 100vw"><img src="mako-announcement.webp" srcset="mako-announcement-mobile.webp 640w, mako-announcement.webp 1240w" sizes="(min-width: 760px) 740px, 100vw" width="1240" height="649" alt="こあく まこによるキング・オブ・コミュ障2026の告知サムネイル" fetchpriority="high"></picture></a></figure>
 <a class="hierarchy-host hierarchy-host-top" href="https://note.com/koakumako" aria-label="大会主催 こあく まこのクリエイターページへ"><picture><source type="image/avif" srcset="thumbs/host-320.avif 320w, thumbs/host-540.avif 540w, thumbs/host-820.avif 820w, thumbs/host-1240.avif 1240w" sizes="(min-width: 690px) 476px, 70vw"><img src="mako-host-mono.webp" width="1240" height="551" alt="" fetchpriority="high" decoding="async"></picture><span class="hierarchy-host-text"><span class="hierarchy-host-role">大会主催</span><span class="hierarchy-host-name">こあく まこ</span></span></a>
 </div>
 <div class="wrap guide-layout"><div class="guide-stack" id="guide-panels"><section class="guide-row"><button type="button" class="sheet-trigger info-trigger" data-mag-open="info-about" aria-haspopup="dialog" aria-controls="info-about"><span class="guide-label"><strong>キング・オブ・コミュ障とは？</strong><small><span class="keep-term">うまく話せなかった</span><wbr><span class="keep-term">あの日を、</span><wbr><span class="keep-term">作品に。</span></small></span><span aria-hidden="true">＋</span></button><dialog class="mag-sheet info-sheet" id="info-about" aria-labelledby="info-title-about"><div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div><h2 id="info-title-about"><span>キング・オブ・</span><span>コミュ障とは？</span></h2><form method="dialog"><button type="submit" autofocus>閉じる</button></form></div><div class="sheet-content panel-story"><figure class="panel-art"><picture><source type="image/avif" sizes="100vw" srcset="panels/optimized/about-440.avif 440w, panels/optimized/about-800.avif 800w, panels/optimized/about-1086.avif 1086w"><img class="article-illustration" src="panels/about.webp" width="1086" height="1448" alt="こあく まこの告知イラスト：大会紹介" loading="lazy" fetchpriority="high" decoding="async"></picture></figure><div class="panel-copy"><p class="panel-lead">あなたの「コミュ障エピソード」を作品にして応募する、年末のゆる〜い大会です！</p><section><p>例えば……</p><ul class="source-list"><li>・話しかけるタイミングがわからなかった話</li><li>・勇気を出したのに空回りした話</li><li>・人見知りすぎて起きた珍事件</li><li>・コメントを書こうとして何度も消した話</li><li>・今だから笑えるコミュ障エピソード</li></ul><p>笑える話でも、ちょっと切ない話でもOK！</p></section><section><p>極論、コミュ障じゃなくてもOK！<br>作り話もOK！<br>人とのコミュニケーションがうまくいかなかったエピソードを募集しています。</p><p>文章・イラスト・漫画・動画など、表現方法は何でもOK！<br>文章のうまさや技術を競う大会ではありません。<br>あなたにしか表現できないエピソードを聞かせてください！</p></section></div></div></dialog></section><section class="guide-row"><button type="button" class="sheet-trigger info-trigger" data-mag-open="info-schedule" aria-haspopup="dialog" aria-controls="info-schedule"><span class="guide-label"><strong>大会スケジュール</strong><small>12/1〜29｜受付・選考・発表</small></span><span aria-hidden="true">＋</span></button><dialog class="mag-sheet info-sheet" id="info-schedule" aria-labelledby="info-title-schedule"><div class="sheet-top"><div class="sheet-grip" aria-hidden="true"></div><h2 id="info-title-schedule">大会スケジュール</h2><form method="dialog"><button type="submit" autofocus>閉じる</button></form></div><div class="sheet-content panel-story"><picture><source type="image/avif" sizes="100vw" srcset="thumbs/cover-320.avif 320w, thumbs/cover-520.avif 520w, thumbs/cover-800.avif 800w, thumbs/cover-1240.avif 1240w"><img class="article-illustration" src="mako-announcement.webp" width="1240" height="649" alt="キング・オブ・コミュ障2026の大会告知" loading="lazy" fetchpriority="high" decoding="async"></picture><div class="panel-copy"><ul class="panel-dates">
@@ -1673,5 +1685,5 @@ refreshButton.addEventListener('click',()=>{
     if(image.complete)apply();
   }
 })();
-</script><!-- Gallery release: 2026-12-24 blended artwork backdrops -->
+</script><!-- Gallery release: 2026-12-24 seamless artwork edges -->
 </body></html>
