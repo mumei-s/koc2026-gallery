@@ -1246,7 +1246,7 @@ main .awards-judges .judge-date::after{
   pointer-events:none
 }
 /* Smoke bridges instead of repeated artwork. Static vector texture, no network asset or animation. */
-:root {--ceremony-smoke:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20160%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22s%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.013%20.027%22%20numOctaves%3D%224%22%20seed%3D%2227%22%20result%3D%22n%22%2F%3E%3CfeColorMatrix%20in%3D%22n%22%20type%3D%22matrix%22%20values%3D%220%200%200%200%20.79%200%200%200%200%20.77%200%200%200%200%20.86%202.9%200%200%200%20-1.13%22%2F%3E%3C%2Ffilter%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.95%22%2F%3E%3Cstop%20offset%3D%22.62%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.75%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cmask%20id%3D%22m%22%3E%3Cellipse%20cx%3D%22185%22%20cy%3D%2283%22%20rx%3D%22214%22%20ry%3D%2286%22%20fill%3D%22url(%23g)%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23m)%22%3E%3Crect%20width%3D%22400%22%20height%3D%22160%22%20filter%3D%22url(%23s)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E');--ceremony-metal:linear-gradient(180deg,#fff 0%,#f6effb 25%,#a9a3bd 50%,#f8f6ff 71%,#b9b0cd 100%)}
+:root {--ceremony-smoke:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20160%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22s%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.013%20.027%22%20numOctaves%3D%224%22%20seed%3D%2227%22%20result%3D%22n%22%2F%3E%3CfeColorMatrix%20in%3D%22n%22%20type%3D%22matrix%22%20values%3D%220%200%200%200%20.83%200%200%200%200%20.83%200%200%200%200%20.83%202.9%200%200%200%20-1.13%22%2F%3E%3C%2Ffilter%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.95%22%2F%3E%3Cstop%20offset%3D%22.62%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.75%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cmask%20id%3D%22m%22%3E%3Cellipse%20cx%3D%22185%22%20cy%3D%2283%22%20rx%3D%22214%22%20ry%3D%2286%22%20fill%3D%22url(%23g)%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23m)%22%3E%3Crect%20width%3D%22400%22%20height%3D%22160%22%20filter%3D%22url(%23s)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E');--ceremony-metal:linear-gradient(180deg,#fff 0%,#f6effb 25%,#a9a3bd 50%,#f8f6ff 71%,#b9b0cd 100%)}
 .hierarchy-host{background:radial-gradient(ellipse at 62% 46%,#37283e 0%,#191220 48%,#0c0911 100%)}
 .hierarchy-host-top,.hierarchy-host-final{--smoke-left:48%}
 .hierarchy-host-final{--smoke-left:57%}
@@ -1264,6 +1264,24 @@ main .awards-judges .judge-date span,.final-award-date time{color:#f8f4ff;backgr
 .final-award-date::before{background:var(--ceremony-smoke) center / 100% 180% no-repeat;opacity:.66;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
 .final-award-date time{display:inline-block;color:#f8f4ff;background:none;-webkit-text-fill-color:#f8f4ff;text-shadow:0 1px 0 #e7e0fb,0 2px 1px #0b0711;filter:drop-shadow(0 2px 2px #000)}
 .final-award-date .date-rule{height:1px;flex:1;background:linear-gradient(90deg,transparent,#c4b9e0,#eee9fa,#c4b9e0,transparent)}
+
+/* Continue the actual silver smoke in the lower edge of each banner.
+   Keep the source pixels at their original rendered scale and reflect only
+   a narrow smoke-only strip; fade the upper edge before it can reach lettering. */
+.hierarchy-host{background:#111}
+.hierarchy-host::before{inset:0 0 0 45%;width:auto;transform:none;z-index:1;background-image:var(--art-backdrop,none);background-repeat:no-repeat;background-position:69% 90%;background-size:340% 270%;opacity:.84;mask-image:linear-gradient(90deg,transparent,#000 33%,#000);pointer-events:none}
+.hierarchy-host-final::before{inset-inline-start:52%}
+.hierarchy-host picture{mask-image:linear-gradient(90deg,#000 0%,#000 83%,transparent 100%)}
+main .awards-judges .judge-award-group .judge-card{background:linear-gradient(90deg,#080808 62%,#0b0b0b 82%,#0c0c0c),#080808}
+main .awards-judges .judge-art img{mask-image:linear-gradient(90deg,#000 0%,#000 94%,transparent 100%)}
+main .awards-judges .judge-date::before{inset:auto 0 0 0;height:21%;z-index:-1;background-image:var(--art-backdrop,none);background-repeat:no-repeat;background-position:right bottom;background-size:calc(100cqw - var(--judge-date-width)) auto;opacity:1;transform:scaleX(-1);mask-image:linear-gradient(180deg,transparent,#000 46%),linear-gradient(90deg,#000,#000 90%,transparent);mask-composite:intersect;pointer-events:none}
+main .awards-judges .judge-date::after{inset:11% 10% 11% 11%;background:linear-gradient(90deg,transparent,#a4a4a499,#e8e8e8,#a4a4a499,transparent) top / 100% 1px no-repeat,linear-gradient(90deg,transparent,#a4a4a499,#e8e8e8,#a4a4a499,transparent) bottom / 100% 1px no-repeat}
+main .awards-judges .judge-date span{position:relative;z-index:1}
+main .awards-judges .judge-award-group .judge-card{background-image:linear-gradient(90deg,#080808 63%,#080808a6 79%,#080808b3),var(--ceremony-smoke);background-position:center,right center;background-size:100% 100%,35% 100%;background-repeat:no-repeat;background-color:#080808}
+/* The upper edge is a second, very soft, small smoke strip, not a replica of the banner. */
+main .awards-judges .judge-card::before{content:"";position:absolute;inset:0 0 auto auto;height:19%;width:calc(var(--judge-date-width) + 12px);z-index:0;pointer-events:none;background-image:var(--art-backdrop,none);background-size:calc(100cqw - var(--judge-date-width)) auto;background-position:right bottom;transform:scale(-1);opacity:.40;mask-image:linear-gradient(0deg,#000,transparent 90%),linear-gradient(90deg,#000 75%,transparent);mask-composite:intersect; }
+.final-award-date{background:#111}
+.final-award-date::before{background:var(--ceremony-smoke) center / 100% 180% no-repeat;filter:grayscale(1);opacity:.25;mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
 
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&amp;display=swap&amp;text=%E3%82%AD%E3%83%B3%E3%82%B0%E3%83%BB%E3%82%AA%E3%83%96%E3%82%B3%E3%83%9F%E3%83%A5%E9%9A%9C%E3%81%A8%E3%81%AF%EF%BC%9F%E5%A4%A7%E4%BC%9A%E3%82%B9%E3%82%B1%E3%82%B8%E3%83%BC%E3%83%AB%E5%BF%9C%E5%8B%9F%E6%96%B9%E6%B3%95%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85%E5%AF%A9%E6%9F%BB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E5%80%8B%E4%BA%BA%E8%B3%9E%E5%84%AA%E5%8B%9D%E7%99%BA%E8%A1%A8%E4%B8%80%E7%B7%92%E4%BC%81%E7%94%BB%E3%82%92%E6%A5%BD%E3%81%97%E3%81%BF%E3%81%BE%E3%81%9B%E3%82%93%E3%81%8B%E8%A8%98%E5%93%A1%E5%8F%82%E5%8A%A0%E8%80%85%EF%BC%8F%E6%97%A5%E3%83%95%E3%82%A3%E3%83%A0%EF%BC%8B%E7%84%A1%E5%90%8DS%20note%E5%85%B1%E5%90%8C%E3%83%9E%E3%82%AC%E9%96%89%E3%81%98%E3%82%8B">
@@ -1705,5 +1723,5 @@ refreshButton.addEventListener('click',()=>{
     if(image.complete)apply();
   }
 })();
-</script><!-- Gallery release: 2026-12-24 smoke and silver dates -->
+</script><!-- Gallery release: 2026-12-24 source smoke edge blending -->
 </body></html>
