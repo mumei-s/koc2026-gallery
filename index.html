@@ -1295,6 +1295,26 @@ main .awards-judges .judge-card::before{content:"";position:absolute;inset:0 0 a
 .judge-awards .award-read{font-size:clamp(11px,3vw,14px);color:#e1c9a1}
 .judge-awards .award-work:focus-visible{outline:2px solid #f4c1ff;outline-offset:2px}
 
+/* Keep full announcement and result text visible on narrow screens and
+   with Android's enlarged text settings. Never ellipsize these labels. */
+.judge-awards,.judge-articles-sheet{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.judge-awards .award-result,.judge-awards .award-work-copy,.judge-awards .award-work-copy>*,
+.judge-awards .award-result .award-name,.judge-articles-sheet .sheet-top h2,
+.judge-articles-sheet .judge-article-link span{min-width:0;max-width:100%;height:auto;max-height:none;white-space:normal;overflow-wrap:anywhere;word-break:normal;text-overflow:clip;display:block;-webkit-line-clamp:unset;line-clamp:unset}
+.judge-awards .award-result .award-name{font-size:clamp(16px,4.5vw,24px);line-height:1.45;letter-spacing:.045em;padding:3px 3px 5px}
+.judge-awards .award-work-copy{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;line-height:1.45}
+.judge-awards .award-work-copy strong{font-size:clamp(15px,4vw,22px);line-height:1.45}
+.judge-awards .award-author,.judge-awards .award-read{line-height:1.4}
+.judge-articles-sheet .sheet-top{display:flex;align-items:center;gap:6px;padding:4px 5px 4px 8px}
+.judge-articles-sheet .sheet-top h2{flex:1 1 0;line-height:1.45;font-size:clamp(15px,4vw,23px)}
+.judge-articles-sheet .sheet-top form{flex:0 0 auto;margin:0}
+.judge-articles-sheet .sheet-top button{font-size:clamp(14px,3.9vw,18px);padding-inline:8px;min-height:44px}
+.judge-articles-sheet .judge-articles-content{grid-template-columns:minmax(0,1fr);overflow-y:auto;overflow-x:hidden;min-height:0;padding:6px}
+.judge-articles-sheet .judge-article-link{grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}
+.judge-articles-sheet .judge-article-link span{width:100%;box-sizing:border-box;line-height:1.5;padding:3px 4px 5px}
+@media (min-width:760px){.judge-articles-sheet .judge-article-link{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:360px){.judge-awards .award-result .award-work{grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:5px}.judge-awards .award-result{padding-inline:4px}}
+
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&amp;display=swap&amp;text=%E3%82%AD%E3%83%B3%E3%82%B0%E3%83%BB%E3%82%AA%E3%83%96%E3%82%B3%E3%83%9F%E3%83%A5%E9%9A%9C%E3%81%A8%E3%81%AF%EF%BC%9F%E5%A4%A7%E4%BC%9A%E3%82%B9%E3%82%B1%E3%82%B8%E3%83%BC%E3%83%AB%E5%BF%9C%E5%8B%9F%E6%96%B9%E6%B3%95%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85%E5%AF%A9%E6%9F%BB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E5%80%8B%E4%BA%BA%E8%B3%9E%E5%84%AA%E5%8B%9D%E7%99%BA%E8%A1%A8%E4%B8%80%E7%B7%92%E4%BC%81%E7%94%BB%E3%82%92%E6%A5%BD%E3%81%97%E3%81%BF%E3%81%BE%E3%81%9B%E3%82%93%E3%81%8B%E8%A8%98%E5%93%A1%E5%8F%82%E5%8A%A0%E8%80%85%EF%BC%8F%E6%97%A5%E3%83%95%E3%82%A3%E3%83%A0%EF%BC%8B%E7%84%A1%E5%90%8DS%20note%E5%85%B1%E5%90%8C%E3%83%9E%E3%82%AC%E9%96%89%E3%81%98%E3%82%8B">
 <link rel="stylesheet" href="guide-panels.css?v=4">
@@ -1735,5 +1755,5 @@ refreshButton.addEventListener('click',()=>{
     if(image.complete)apply();
   }
 })();
-</script><!-- Gallery release: 2026-12-24 first award -->
+</script><!-- Gallery release: 2026-12-24 first award text wrapping -->
 </body></html>
