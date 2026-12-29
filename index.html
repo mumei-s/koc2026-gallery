@@ -1329,6 +1329,10 @@ main .awards-judges .judge-award-group + .judge-award-group::after{content:"";po
 .judge-awards .award-heading-filled{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);align-items:center;column-gap:8px;line-height:1.4;padding:0 2px 2px}
 .judge-awards .award-heading-filled > span:first-child{white-space:nowrap;font-size:clamp(13px,3.5vw,17px)}
 .judge-awards .award-heading-name{min-width:0;overflow-wrap:anywhere;text-align:center;color:#f4edf9;font-size:clamp(15px,4vw,22px);font-weight:800;line-height:1.4}
+/* The long champion title uses the full remaining width rather than a half-width award column. */
+.judge-awards #final-award-heading{grid-template-columns:auto minmax(0,1fr);column-gap:6px}
+.judge-awards #final-award-heading .award-heading-name{white-space:nowrap;overflow-wrap:normal;font-size:clamp(12px,3.85vw,22px);text-align:center}
+
 #award-heading-ss_yr .award-heading-subtitle{grid-column:1/-1;min-width:0;text-align:center;color:#f4edf9;font-size:clamp(13px,3.6vw,18px);font-weight:700;line-height:1.45;overflow-wrap:anywhere;white-space:normal}
 
 /* Results exhibition: two columns, three rows per full page, no judging controls. */
